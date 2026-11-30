@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101316">
+<title>Sophie's Workout App</title>
+<style>
+:root{color-scheme:dark;--bg:#101316;--panel:#191f23;--panel2:#20282d;--line:#303a40;--muted:#8e9ba2;--text:#f4f7f8;--lime:#c7f36b;--orange:#ff985e;--blue:#79c9f2}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% -15%,#28343a 0%,#101316 55%);padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
+.app{width:min(100%,520px);margin:0 auto;padding:20px 0 28px}
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 26px}
+.brand{font-size:14px;font-weight:900;letter-spacing:.22em}.brand span{color:var(--lime)}
+.tag{font-size:10px;letter-spacing:.16em;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 10px}
+.eyebrow{font-size:12px;font-weight:850;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(28px,8vw,38px);line-height:1.02;letter-spacing:-.055em;margin:8px 0 7px;font-weight:900}
+.sub{color:var(--muted);font-size:13px;margin:0 0 24px}
+.panel{background:linear-gradient(145deg,rgba(34,43,48,.96),rgba(24,30,34,.96));border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 14px 40px #0002}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.page-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;margin:0 0 16px;background:#151b1f;border:1px solid var(--line);border-radius:16px}
+.page-tab{min-height:44px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);font-size:14px;font-weight:850;letter-spacing:.04em;cursor:pointer}
+.page-tab.active{background:#293522;border-color:#c7f36b88;color:var(--lime);box-shadow:inset 0 0 0 1px #c7f36b22}
+.plank-placeholder{min-height:180px}
+[hidden]{display:none !important}
+
+.section-head strong{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.preset{min-height:76px;border:1px solid var(--line);border-radius:14px;background:#151b1f;color:var(--text);padding:10px 5px;cursor:pointer;font:inherit;transition:.15s}
+.preset b{display:block;font-size:19px;letter-spacing:-.04em}.preset small{display:block;color:var(--muted);font-size:10px;margin-top:4px;letter-spacing:.05em}
+.preset.active{border-color:var(--lime);background:#293522;box-shadow:inset 0 0 0 1px #c7f36b44}
+.manual-box{margin-top:14px;padding:13px;background:#151b1f;border:1px solid var(--line);border-radius:15px}
+.manual-heading{font-size:12px;font-weight:850;letter-spacing:.08em;color:var(--lime);margin:0 0 10px}
+.manual{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{background:#20282d;border:1px solid #3a464d;border-radius:13px;padding:10px 12px}
+.field label{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.field input{width:100%;background:transparent;border:0;outline:0;color:var(--text);font-size:22px;font-weight:800;min-width:0}
+.field input:focus{color:var(--lime)}
+.timer-panel{padding:20px 18px 18px;text-align:center;position:relative;overflow:hidden}
+.timer-panel:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--lime);opacity:.9}
+.timer-panel.rest:before{background:var(--blue)}.timer-panel.prepare:before{background:var(--orange)}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:16px;letter-spacing:.18em;font-weight:950;color:var(--lime);text-transform:uppercase;margin:7px 0 6px}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.rest .status{color:var(--blue)}.prepare .status{color:var(--orange)}
+.clock{font-variant-numeric:tabular-nums;font-size:clamp(88px,25vw,128px);line-height:1;font-weight:900;letter-spacing:-.075em;margin:8px 0 10px}
+.phase-note{font-size:14px;font-weight:600;color:#b2bec4;min-height:20px}
+.progress{height:5px;background:#303a40;border-radius:99px;margin:20px 4px 14px;overflow:hidden}
+.progress>div{height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .08s linear}
+.rest .progress>div{background:var(--blue)}.prepare .progress>div{background:var(--orange)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#151b1f;border:1px solid var(--line);border-radius:14px;padding:13px;text-align:left}
+.stat span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.stat b{display:block;font-size:28px;letter-spacing:-.05em;margin-top:3px;font-variant-numeric:tabular-nums}
+.controls{display:grid;grid-template-columns:1fr auto;gap:10px;margin:14px 0}
+#plankPage .controls{grid-template-columns:minmax(0, .8fr) minmax(0, 2fr)}
+#plankPage #plankStartBtn{padding:0 8px;font-size:12px}
+#plankPage #plankEndBtn{width:100%;min-height:58px}
+.last-session{text-align:center;color:#c2cdd2;font-size:18px;font-weight:400;letter-spacing:.01em;margin:-3px 0 14px;font-variant-numeric:tabular-nums}
+#plankPage #lastPlank{font-size:25px;font-weight:500;margin-top:8px}
+.confetti-piece{position:fixed;top:-14px;width:9px;height:13px;z-index:9999;pointer-events:none;animation:confetti-fall var(--duration) ease-out forwards;transform:translate3d(0,0,0) rotate(0deg);border-radius:2px}
+@keyframes confetti-fall{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:1}100%{transform:translate3d(var(--drift),105vh,0) rotate(var(--spin));opacity:0}}
+
+button{font-family:inherit}
+.primary{border:0;border-radius:15px;background:var(--lime);color:#17200e;font-size:14px;font-weight:950;letter-spacing:.12em;text-transform:uppercase;min-height:58px;cursor:pointer;box-shadow:0 6px 22px #c7f36b20}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.secondary{border:1px solid var(--line);background:#20282d;color:var(--text);border-radius:15px;min-width:104px;padding:0 18px;font-size:12px;font-weight:900;letter-spacing:.1em;cursor:pointer}
+#endBtn, #endBtn:disabled, #plankEndBtn, #plankEndBtn:disabled { background:#d62828 !important; border:1px solid #ff5c5c !important; color:#ffffff !important; opacity:1 !important; }
+.secondary:disabled{opacity:.35;cursor:not-allowed}
+.footer{text-align:center;color:#6f7c83;font-size:10px;letter-spacing:.08em;line-height:1.6;margin-top:18px}
+@media(min-width:430px){.app{padding-top:28px}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header><div class="brand" style="font-size:24px;letter-spacing:-.04em">Sophie's Workout App</div></header>
+<nav class="page-tabs" aria-label="Workout pages">
+  <button class="page-tab active" id="tabataTab" type="button" aria-selected="true">Tabata</button>
+  <button class="page-tab" id="plankTab" type="button" aria-selected="false">Plank</button>
+</nav>
+
+<div id="tabataPage">
+<section class="panel" aria-label="Interval settings">
+  <div class="section-head"><strong>Choose your format</strong></div>
+  <div class="presets">
+    <button class="preset active" data-active="20" data-rest="10"><b>20 / 10</b><small>CLASSIC</small></button>
+    <button class="preset" data-active="30" data-rest="10"><b>30 / 10</b><small>BUILD</small></button>
+    <button class="preset" data-active="45" data-rest="15"><b>45 / 15</b><small>ENDURE</small></button>
+  </div>
+  <div class="manual-box">
+    <div class="manual-heading">Or customize:</div>
+    <div class="manual">
+      <div class="field"><label for="activeInput">Active · seconds</label><input id="activeInput" type="number" inputmode="numeric" min="1" max="5999" value="20"></div>
+      <div class="field"><label for="restInput">Rest · seconds</label><input id="restInput" type="number" inputmode="numeric" min="1" max="5999" value="10"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel timer-panel prepare" id="timerPanel" aria-live="polite">
+  <div class="eyebrow">CURRENT INTERVAL</div>
+  <div class="status" id="status">READY</div>
+  <div class="clock" id="clock">00:10</div>
+  <div class="phase-note" id="phaseNote">10-second countdown before you begin</div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <div class="stats">
+    <div class="stat"><span>Completed rounds</span><b id="roundCount">0</b></div>
+    <div class="stat"><span>Session time</span><b id="sessionTime">00:00</b></div>
+  </div>
+</section>
+
+<div class="controls">
+  <button class="primary" id="startBtn">Start session</button>
+  <button class="secondary" id="endBtn" disabled>End</button>
+</div>
+<div id="lastSession" class="last-session" style="display:none;">Last session 0 sets · 00:00</div>
+</div>
+
+<div id="plankPage" hidden aria-label="Plank workout page">
+  <section class="panel timer-panel prepare" id="plankTimerPanel" aria-live="polite">
+    <div class="eyebrow">PLANK TIMER</div>
+    <div class="status" id="plankStatus">READY</div>
+    <div class="clock" id="plankClock">00:10</div>
+    <div class="phase-note" id="plankNote">10-second countdown before you begin</div>
+    <div class="progress"><div id="plankProgressBar"></div></div>
+  </section>
+  <div class="controls">
+    <button class="primary" id="plankStartBtn">Start plank</button>
+    <button class="secondary" id="plankEndBtn" disabled>End</button>
+  </div>
+  <div id="lastPlank" class="last-session" style="display:none;"></div>
+</div>
+
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const activeInput=$('activeInput'), restInput=$('restInput');
+  const presets=[...document.querySelectorAll('.preset')];
+  const panel=$('timerPanel'), statusEl=$('status'), clock=$('clock'), note=$('phaseNote'), bar=$('progressBar');
+  const roundCount=$('roundCount'), startBtn=$('startBtn'), endBtn=$('endBtn');
+  const tabataTab=$('tabataTab'), plankTab=$('plankTab'), tabataPage=$('tabataPage'), plankPage=$('plankPage');
+  function showPage(page) {
+    const isTabata=page==='tabata';
+    tabataPage.hidden=!isTabata;
+    plankPage.hidden=isTabata;
+    tabataTab.classList.toggle('active',isTabata);
+    plankTab.classList.toggle('active',!isTabata);
+    tabataTab.setAttribute('aria-selected',String(isTabata));
+    plankTab.setAttribute('aria-selected',String(!isTabata));
+  }
+  tabataTab.addEventListener('click',()=>showPage('tabata'));
+  plankTab.addEventListener('click',()=>showPage('plank'));
+  let running=false, phase='ready', deadline=0, duration=5, completed=0, round=1, raf=0, wakeLock=null, audioCtx=null, lastCue=-1, sessionStartedAt=0;
+
+  function validSeconds(input) {
+    const n=Number.parseInt(input.value,10);
+    return Number.isFinite(n) && n>=1 && n<=5999 ? n : null;
+  }
+  function selectedIntervals() {
+    const a=validSeconds(activeInput), r=validSeconds(restInput);
+    if(!a || !r){ alert('Enter active and rest times between 1 and 5,999 seconds.'); return null; }
+    return {active:a,rest:r};
+  }
+  function setPreset(button) {
+    presets.forEach(p=>p.classList.toggle('active',p===button));
+    activeInput.value=button.dataset.active; restInput.value=button.dataset.rest;
+  }
+  presets.forEach(p=>p.addEventListener('click',()=>{if(!running)setPreset(p)}));
+  [activeInput,restInput].forEach(input=>input.addEventListener('input',()=>{
+    presets.forEach(p=>p.classList.toggle('active',p.dataset.active===activeInput.value && p.dataset.rest===restInput.value));
+  }));
+
+  function sound(freq=880, length=.18, type='sine', volume=.85) {
+    try {
+      audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+      osc.type=type; osc.frequency.value=freq;
+      gain.gain.setValueAtTime(.0001,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(volume,audioCtx.currentTime+.008);
+      gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+length);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime+length+.02);
+    } catch(e) {}
+    if(navigator.vibrate) navigator.vibrate(35);
+  }
+  function plankBellBeep() {
+    try {
+      audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      const now=audioCtx.currentTime;
+      // Two bright, slightly inharmonic tones create a clearer bell-like chime.
+      [[880,.98],[1765,.62]].forEach(([frequency,level])=>{
+        const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+        osc.type='sine';
+        osc.frequency.setValueAtTime(frequency,now);
+        gain.gain.setValueAtTime(.0001,now);
+        gain.gain.exponentialRampToValueAtTime(level,now+.008);
+        gain.gain.exponentialRampToValueAtTime(.0001,now+.48);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now+.50);
+      });
+    } catch(e) {}
+    if(navigator.vibrate) navigator.vibrate(45);
+  }
+  function cueForRemaining(remaining) {
+    const whole=Math.ceil(remaining);
+    if(whole<1 || whole>10 || whole===lastCue) return;
+    if(phase==='prepare' && whole<=5) {
+      const words={5:'five',4:'four',3:'three',2:'two',1:'one'};
+      lastCue=whole;
+      speakCue(words[whole]);
+    } else if((phase==='prepare' && whole>=6) ||
+              ((phase==='active' || phase==='rest') && whole<=5)) {
+      lastCue=whole;
+      sound(whole===1?1120:760,.11,'triangle',.9);
+    }
+  }
+  function speakCue(word) {
+    try {
+      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(word);
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.88;
+      utterance.volume = 1; // Maximum supported by the browser speech API.
+      const voices = window.speechSynthesis.getVoices();
+      const britishFemale = voices.find(v =>
+        /^en-GB/i.test(v.lang) && /female|serena|kate|susan|libby|sonia|hazel/i.test(v.name)
+      ) || voices.find(v => /^en-GB/i.test(v.lang));
+      if (britishFemale) utterance.voice = britishFemale;
+      window.speechSynthesis.speak(utterance);
+    } catch(e) {}
+  }
+  function formatElapsed(totalSeconds) {
+    const whole=Math.max(0,Math.floor(totalSeconds));
+    const hours=Math.floor(whole/3600);
+    const mins=Math.floor((whole%3600)/60);
+    const secs=whole%60;
+    return hours>0
+      ? hours+':'+String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0')
+      : String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0');
+  }
+  function updateDisplay(remaining) {
+    const shown=Math.max(0,Math.ceil(remaining));
+    const mins=Math.floor(shown/60), secs=shown%60;
+    clock.textContent=String(mins).padStart(2,'0')+':'+String(secs).padStart(2,'0');
+    bar.style.width=(Math.max(0,Math.min(1,1-remaining/duration))*100)+'%';
+    if(sessionStartedAt) $('sessionTime').textContent=formatElapsed((performance.now()-sessionStartedAt)/1000);
+  }
+  function setPhase(next, seconds) {
+    phase=next; duration=seconds; deadline=performance.now()+seconds*1000; lastCue=-1;
+    panel.classList.toggle('rest',next==='rest');
+    panel.classList.toggle('prepare',next==='prepare');
+    statusEl.textContent=next==='prepare'?'GET READY':next==='active'?'WORK':'REST';
+    note.textContent=next==='prepare'?'First interval starts after the countdown':next==='active'?'Stay strong — finish the interval':'Recover. Next round is coming.';
+    if(next==='active') {
+      sound(1040,.16);
+      speakCue('Start');
+    } else if(next==='rest') {
+      sound(620,.16);
+      speakCue('Rest');
+    }
+    tick();
+  }
+  function tick() {
+    if(!running)return;
+    const remaining=Math.max(0,(deadline-performance.now())/1000);
+    updateDisplay(remaining);
+    cueForRemaining(remaining);
+    if(remaining<=0.015){
+      if(phase==='prepare') setPhase('active',selected.active);
+      else if(phase==='active') setPhase('rest',selected.rest);
+      else {completed++; roundCount.textContent=completed; setPhase('active',selected.active);}
+      return;
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  let selected={active:20,rest:10};
+  async function requestWakeLock(){
+    // Screen Wake Lock is available only in supported browsers on secure (HTTPS) pages.
+    if(!('wakeLock' in navigator) || !window.isSecureContext || document.visibilityState!=='visible') return false;
+    try {
+      if(wakeLock && !wakeLock.released) return true;
+      const lock=await navigator.wakeLock.request('screen');
+      wakeLock=lock;
+      lock.addEventListener('release',()=>{if(wakeLock===lock) wakeLock=null;},{once:true});
+      return true;
+    } catch(e) { wakeLock=null; return false; }
+  }
+  async function start() {
+    if(running)return;
+    const values=selectedIntervals(); if(!values)return;
+    $('lastSession').style.display='none';
+    selected=values; running=true; completed=0; round=1;
+    sessionStartedAt=performance.now();
+    $('sessionTime').textContent='00:00';
+    roundCount.textContent='0';
+    startBtn.disabled=true; startBtn.textContent='SESSION LIVE'; endBtn.disabled=false;
+    activeInput.disabled=restInput.disabled=true; presets.forEach(p=>p.disabled=true);
+    const wakeLockPromise=requestWakeLock();
+    try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)(); await audioCtx.resume();}catch(e){}
+    await wakeLockPromise;
+    setPhase('prepare',10);
+  }
+  function reset() {
+    const setsCompleted=completed;
+    const elapsedSeconds=sessionStartedAt ? (performance.now()-sessionStartedAt)/1000 : 0;
+    const sessionDuration=formatElapsed(elapsedSeconds);
+    running=false; cancelAnimationFrame(raf);
+    $('lastSession').textContent=`Last session ${setsCompleted} ${setsCompleted===1?'set':'sets'} · ${sessionDuration}`;
+    $('lastSession').style.display='block';
+    if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}
+    phase='ready'; sessionStartedAt=0; $('sessionTime').textContent='00:00'; panel.classList.remove('rest'); panel.classList.add('prepare');
+    statusEl.textContent='READY'; clock.textContent='00:10'; note.textContent='10-second countdown before you begin';
+    bar.style.width='0%'; completed=0; round=1; roundCount.textContent='0';
+    startBtn.disabled=false; startBtn.textContent='Start session'; endBtn.disabled=true;
+    activeInput.disabled=restInput.disabled=false; presets.forEach(p=>p.disabled=false);
+  }
+  startBtn.addEventListener('click',start);
+  endBtn.addEventListener('click',reset);
+
+  // Plank timer: 10-second countdown with spoken final five seconds, then elapsed time with spoken 30-second milestones.
+  const plankPanel=$('plankTimerPanel'), plankStatus=$('plankStatus'), plankClock=$('plankClock');
+  const plankNote=$('plankNote'), plankBar=$('plankProgressBar');
+  const plankStartBtn=$('plankStartBtn'), plankEndBtn=$('plankEndBtn');
+  let plankRunning=false, plankPhase='ready', plankCountdownEnd=0, plankStartedAt=0;
+  let plankRaf=0, plankLastCountdownCue=-1, plankLastMilestone=0, plankLastBeep=0;
+
+  function plankMilestoneText(seconds) {
+    const minutes=Math.floor(seconds/60), remainder=seconds%60;
+    if(minutes===0) return '30 seconds';
+    if(remainder===0) return minutes===1?'1 minute':minutes+' minutes';
+    return minutes+' minute'+(minutes===1?'':'s')+' 30 seconds';
+  }
+  function plankTick() {
+    if(!plankRunning) return;
+    if(plankPhase==='countdown') {
+      const remaining=Math.max(0,(plankCountdownEnd-performance.now())/1000);
+      const shown=Math.max(0,Math.ceil(remaining));
+      plankClock.textContent='00:'+String(shown).padStart(2,'0');
+      plankBar.style.width=((1-remaining/10)*100)+'%';
+      const countdownWords={5:'five',4:'four',3:'three',2:'two',1:'one'};
+      if(countdownWords[shown] && shown!==plankLastCountdownCue) {
+        plankLastCountdownCue=shown;
+        speakCue(countdownWords[shown]);
+      }
+      if(remaining<=0.015) {
+        plankPhase='plank';
+        plankStartedAt=performance.now();
+        plankStatus.textContent='PLANK';
+        plankNote.textContent='Hold strong — keep breathing';
+        plankPanel.classList.remove('prepare','rest');
+        plankBar.style.width='0%';
+        speakCue('Plank');
+        plankTick();
+        return;
+      }
+    } else if(plankPhase==='plank') {
+      const elapsed=(performance.now()-plankStartedAt)/1000;
+      const elapsedWhole=Math.floor(elapsed);
+      plankClock.textContent=formatElapsed(elapsed);
+      plankBar.style.width=(Math.min(1,elapsed/300)*100)+'%';
+      // A short, subtle marker beep every 15 seconds while the plank is running.
+      const beepMark=Math.floor(elapsedWhole/15)*15;
+      if(beepMark>=15 && beepMark>plankLastBeep) {
+        plankLastBeep=beepMark;
+        plankBellBeep();
+      }
+      const milestone=Math.floor(elapsedWhole/30)*30;
+      if(milestone>=30 && milestone<=300 && milestone>plankLastMilestone) {
+        plankLastMilestone=milestone;
+        speakCue(plankMilestoneText(milestone));
+      }
+    }
+    plankRaf=requestAnimationFrame(plankTick);
+  }
+  async function startPlank() {
+    if(plankRunning) return;
+    plankRunning=true; plankPhase='countdown'; plankLastCountdownCue=-1; plankLastMilestone=0; plankLastBeep=0;
+    plankCountdownEnd=performance.now()+10000; plankStartedAt=0;
+    plankPanel.classList.add('prepare'); plankPanel.classList.remove('rest');
+    plankStatus.textContent='GET READY'; plankClock.textContent='00:10';
+    plankNote.textContent='10-second countdown before your plank';
+    plankBar.style.width='0%';
+    plankStartBtn.disabled=true; plankStartBtn.textContent='PLANK LIVE'; plankEndBtn.disabled=false;
+    const wakeLockPromise=requestWakeLock();
+    try { audioCtx ||= new (window.AudioContext||window.webkitAudioContext)(); await audioCtx.resume(); } catch(e) {}
+    await wakeLockPromise;
+    plankTick();
+  }
+  function popPlankConfetti() {
+    const colors=['#c7f36b','#65c7f7','#ffbd59','#ff6b6b','#c6a0ff','#ffffff'];
+    for(let i=0;i<64;i++) {
+      const piece=document.createElement('i');
+      piece.className='confetti-piece';
+      piece.style.left=(Math.random()*100)+'vw';
+      piece.style.backgroundColor=colors[i%colors.length];
+      piece.style.setProperty('--drift',((Math.random()-.5)*42)+'vw');
+      piece.style.setProperty('--spin',(Math.random()*1080-540)+'deg');
+      piece.style.setProperty('--duration',(1.7+Math.random()*1.4)+'s');
+      document.body.appendChild(piece);
+      piece.addEventListener('animationend',()=>piece.remove(),{once:true});
+    }
+  }
+  function endPlank() {
+    popPlankConfetti();
+    const elapsed=plankStartedAt ? (performance.now()-plankStartedAt)/1000 : 0;
+    const elapsedText=formatElapsed(elapsed);
+    plankRunning=false; cancelAnimationFrame(plankRaf);
+    if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null;}
+    if(plankStartedAt) {
+      $('lastPlank').textContent='Last plank · '+elapsedText;
+      $('lastPlank').style.display='block';
+    }
+    plankPhase='ready'; plankStartedAt=0;
+    plankPanel.classList.add('prepare'); plankPanel.classList.remove('rest');
+    plankStatus.textContent='READY'; plankClock.textContent='00:10';
+    plankNote.textContent='10-second countdown before you begin';
+    plankBar.style.width='0%';
+    plankStartBtn.disabled=false; plankStartBtn.textContent='Start plank'; plankEndBtn.disabled=true;
+  }
+  plankStartBtn.addEventListener('click',()=>{ $('lastPlank').style.display='none'; startPlank(); });
+  plankEndBtn.addEventListener('click',endPlank);
+
+  document.addEventListener('visibilitychange',async()=>{
+    if(document.visibilityState==='visible' && (running || plankRunning)) {
+      await requestWakeLock();
+      try { if(audioCtx && audioCtx.state==='suspended') await audioCtx.resume(); } catch(e) {}
+    }
+  });
+  window.addEventListener('pageshow',async()=>{
+    if(running || plankRunning) await requestWakeLock();
+  });
+  window.addEventListener('focus',async()=>{
+    if(running || plankRunning) await requestWakeLock();
+  });
+  // Initial state is deliberately idle; the first five-second count-in begins on Start.
+})();
+</script>
+</body>
+</html>
