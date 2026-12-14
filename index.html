@@ -19,11 +19,13 @@ h1{font-size:clamp(28px,8vw,38px);line-height:1.02;letter-spacing:-.055em;margin
 .sub{color:var(--muted);font-size:13px;margin:0 0 24px}
 .panel{background:linear-gradient(145deg,rgba(34,43,48,.96),rgba(24,30,34,.96));border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 14px 40px #0002}
 .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.page-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;margin:0 0 16px;background:#151b1f;border:1px solid var(--line);border-radius:16px}
+.page-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:5px;margin:0 0 16px;background:#151b1f;border:1px solid var(--line);border-radius:16px}
 .page-tab{min-height:44px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--muted);font-size:14px;font-weight:850;letter-spacing:.04em;cursor:pointer}
 .page-tab.active{background:#293522;border-color:#c7f36b88;color:var(--lime);box-shadow:inset 0 0 0 1px #c7f36b22}
 .plank-placeholder{min-height:180px}
 [hidden]{display:none !important}
+#elioPage{width:100%;margin:0 -0px}
+#elioFrame{display:block;width:100%;min-height:calc(100svh - 115px);height:calc(100svh - 115px);border:0;border-radius:18px;background:#f4f0e5;overflow:hidden}
 
 .section-head strong{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -77,6 +79,7 @@ button{font-family:inherit}
 <nav class="page-tabs" aria-label="Workout pages">
   <button class="page-tab active" id="tabataTab" type="button" aria-selected="true">Tabata</button>
   <button class="page-tab" id="plankTab" type="button" aria-selected="false">Plank</button>
+  <button class="page-tab" id="elioTab" type="button" aria-selected="false">Elio</button>
 </nav>
 
 <div id="tabataPage">
@@ -130,6 +133,501 @@ button{font-family:inherit}
   <div id="lastPlank" class="last-session" style="display:none;"></div>
 </div>
 
+<div id="elioPage" hidden aria-label="Elio rehab page"><iframe id="elioFrame" title="Elio's Rehab" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
+&lt;meta name=&quot;theme-color&quot; content=&quot;#26382d&quot;&gt;
+&lt;title&gt;Elio&#x27;s Rehab&lt;/title&gt;
+&lt;style&gt;
+:root{--forest:#26382d;--forest2:#344b3b;--sage:#9eaf91;--cream:#f4f0e5;--paper:#fffdf7;--gold:#c79d54;--ink:#253329;--muted:#718071;--red:#a63c32}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,&quot;Avenir Next&quot;,system-ui,-apple-system,sans-serif}
+.app{max-width:620px;margin:auto;min-height:100svh;padding:calc(18px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom))}
+header{text-align:center;padding:8px 0 20px}
+.mark{font-size:30px;line-height:1.2} h1{font-family:Georgia,serif;font-weight:600;font-size:34px;letter-spacing:.2px;margin:7px 0 4px;color:var(--forest)}
+.sub{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.panel{background:var(--paper);border:1px solid #e2ddcf;border-radius:22px;padding:18px;margin-bottom:15px;box-shadow:0 5px 18px #26382d0b}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+h2{font-family:Georgia,serif;font-size:21px;margin:0;color:var(--forest)}
+.small{font-size:12px;color:var(--muted)}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}
+.add{background:#e8eddf;color:var(--forest);font-weight:800;padding:11px 14px;border-radius:13px;font-size:14px;min-height:44px}
+.interval{display:grid;grid-template-columns:24px 112px minmax(0,1fr) 36px;gap:7px;align-items:center;padding:10px 0;border-top:1px solid #eee9dc}
+.interval:first-child{border-top:0}
+.num{color:#9a9e8c;font-size:13px;font-weight:800;text-align:center}
+select,input{font:inherit;color:var(--ink);background:#f8f6ef;border:1px solid #dcd8ca;border-radius:12px;min-width:0;width:100%;height:48px;padding:0 11px;font-size:16px}
+select{font-weight:750}
+.time-wrap{position:relative}.time-wrap input{text-align:center;padding:0 25px 0 8px;font-variant-numeric:tabular-nums}
+.time-wrap span{position:absolute;right:10px;top:15px;font-size:12px;color:var(--muted);pointer-events:none}
+.remove{height:42px;width:42px;border-radius:12px;background:#f5e9e4;color:#9b5145;font-size:23px}
+
+.timer{background:var(--forest);color:#fffdf4;text-align:center;padding:22px 18px;border-radius:24px;margin-bottom:15px;box-shadow:0 8px 20px #26382d24}
+.status{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#c9d3c1;font-weight:800}
+.gait{font-family:Georgia,serif;font-size:32px;margin:8px 0 0;color:#fff5df}
+.clock{font-size:68px;line-height:1.1;font-weight:750;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:7px 0}
+.next{color:#d5ddcf;font-size:14px;min-height:22px}
+.progress{height:7px;border-radius:10px;background:#536456;overflow:hidden;margin:18px 2px 0}
+.progress&gt;div{height:100%;width:0;background:var(--gold);transition:width .2s linear}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.start,.end{min-height:64px;border-radius:18px;font-size:19px;font-weight:850;letter-spacing:.3px}
+.start{background:var(--gold);color:#263329}.end{background:var(--red);color:white}
+.start:disabled,.end:disabled{opacity:.4}
+
+.footer{text-align:center;color:#879181;font-size:11px;letter-spacing:1.2px;margin:19px 0 0}
+.elio-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;margin:0 0 16px;background:#e8e5d9;border:1px solid #d8d4c7;border-radius:16px}
+.elio-tab{min-height:44px;border-radius:11px;background:transparent;color:#718071;font-size:14px;font-weight:850}
+.elio-tab.active{background:var(--forest);color:#fffdf4;box-shadow:0 2px 8px #26382d22}
+.gait-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gait-options label{display:flex;align-items:center;justify-content:center;gap:7px;background:#f8f6ef;border:1px solid #dcd8ca;border-radius:12px;min-height:48px;font-weight:750}
+.gait-options input{width:18px;height:18px;accent-color:var(--forest)}
+.duration-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duration-fields label{font-size:12px;color:var(--muted);font-weight:750;display:grid;gap:6px}
+.transition-help{line-height:1.5;margin:13px 2px 0}
+.sequence-list{display:grid;gap:7px;padding-left:22px;margin:0}.sequence-list li{display:list-item;list-style:disc}.sequence-row{display:list-item}
+.sequence-row{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;border-radius:10px;background:#f8f6ef;font-size:14px}
+.sequence-row strong{color:var(--forest)}
+
+@media(max-width:380px){.app{padding-left:12px;padding-right:12px}.panel{padding:14px}.interval{grid-template-columns:20px 104px minmax(0,1fr) 34px;gap:5px}.interval select{padding:0 7px;font-size:14px}.remove{width:34px;height:42px}.clock{font-size:60px}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main class=&quot;app&quot;&gt;
+&lt;header&gt;
+ &lt;div class=&quot;mark&quot; aria-hidden=&quot;true&quot;&gt;🐴&lt;/div&gt;
+ &lt;h1&gt;Elio&#x27;s Rehab&lt;/h1&gt;
+ &lt;div class=&quot;sub&quot;&gt;Ride • Recover • Repeat&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;nav class=&quot;elio-tabs&quot; aria-label=&quot;Elio pages&quot;&gt;
+ &lt;button class=&quot;elio-tab active&quot; id=&quot;rehabTab&quot; type=&quot;button&quot; aria-selected=&quot;true&quot;&gt;Rehab&lt;/button&gt;
+ &lt;button class=&quot;elio-tab&quot; id=&quot;transitionsTab&quot; type=&quot;button&quot; aria-selected=&quot;false&quot;&gt;Transitions&lt;/button&gt;
+&lt;/nav&gt;
+&lt;div id=&quot;rehabPage&quot;&gt;
+&lt;section class=&quot;panel&quot;&gt;
+ &lt;div class=&quot;section-head&quot;&gt;
+  &lt;h2&gt;Your ride plan&lt;/h2&gt;
+ &lt;/div&gt;
+ &lt;div id=&quot;intervals&quot;&gt;&lt;/div&gt;
+ &lt;div style=&quot;display:flex;justify-content:center;margin-top:12px&quot;&gt;
+  &lt;button class=&quot;add&quot; id=&quot;addBtn&quot;&gt;＋ Add interval&lt;/button&gt;
+ &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;timer&quot; aria-live=&quot;polite&quot;&gt;
+ &lt;div class=&quot;status&quot; id=&quot;status&quot;&gt;Ready when you are&lt;/div&gt;
+ &lt;div class=&quot;gait&quot; id=&quot;gait&quot;&gt;Ready to ride?&lt;/div&gt;
+ &lt;div class=&quot;clock&quot; id=&quot;clock&quot;&gt;00:00&lt;/div&gt;
+ &lt;div class=&quot;next&quot; id=&quot;next&quot;&gt;Your first interval: 1 min Walk&lt;/div&gt;
+ &lt;div class=&quot;progress&quot;&gt;&lt;div id=&quot;bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;panel&quot;&gt;
+ &lt;div class=&quot;section-head&quot;&gt;&lt;h2&gt;Ride controls&lt;/h2&gt;&lt;span class=&quot;small&quot; id=&quot;stepLabel&quot;&gt;6 intervals&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;controls&quot;&gt;
+  &lt;button class=&quot;start&quot; id=&quot;startBtn&quot;&gt;▶ Start ride&lt;/button&gt;
+  &lt;button class=&quot;end&quot; id=&quot;endBtn&quot; disabled&gt;■ End ride&lt;/button&gt;
+ &lt;/div&gt;
+
+&lt;/section&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;transitionsPage&quot; hidden&gt;
+ &lt;section class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;section-head&quot;&gt;&lt;h2&gt;Highest gait to practice&lt;/h2&gt;&lt;/div&gt;
+   &lt;select id=&quot;highestGait&quot; class=&quot;highest-gait-select&quot;&gt;
+   &lt;option value=&quot;Walk&quot;&gt;Walk only&lt;/option&gt;
+   &lt;option value=&quot;Trot&quot; selected&gt;Trot (Walk + Trot)&lt;/option&gt;
+   &lt;option value=&quot;Canter&quot;&gt;Canter (Walk + Trot + Canter)&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;div class=&quot;section-head&quot; style=&quot;margin-top:18px&quot;&gt;&lt;h2&gt;Session length&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;duration-fields&quot;&gt;
+   &lt;label&gt;Minutes&lt;input id=&quot;transitionMinutes&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;60&quot; value=&quot;3&quot; inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;
+   &lt;label&gt;Seconds&lt;input id=&quot;transitionSeconds&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;59&quot; value=&quot;0&quot; inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;
+  &lt;/div&gt;
+ &lt;/section&gt;
+
+ &lt;section class=&quot;timer&quot; aria-live=&quot;polite&quot;&gt;
+  &lt;div class=&quot;status&quot; id=&quot;transitionStatus&quot;&gt;Ready when you are&lt;/div&gt;
+  &lt;div class=&quot;gait&quot; id=&quot;transitionGait&quot;&gt;Ready to practice?&lt;/div&gt;
+  &lt;div class=&quot;clock&quot; id=&quot;transitionClock&quot;&gt;03:00&lt;/div&gt;
+  &lt;div class=&quot;next&quot; id=&quot;transitionNext&quot;&gt;Your random sequence will appear when you start.&lt;/div&gt;
+  &lt;div class=&quot;progress&quot;&gt;&lt;div id=&quot;transitionBar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+ &lt;/section&gt;
+ &lt;section class=&quot;panel&quot;&gt;
+  &lt;div class=&quot;section-head&quot;&gt;&lt;h2&gt;Transition controls&lt;/h2&gt;&lt;span class=&quot;small&quot; id=&quot;transitionStepLabel&quot;&gt;3 minutes&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;controls&quot;&gt;
+   &lt;button class=&quot;start&quot; id=&quot;transitionStartBtn&quot;&gt;▶ Start transitions&lt;/button&gt;
+   &lt;button class=&quot;end&quot; id=&quot;transitionEndBtn&quot; disabled&gt;■ End session&lt;/button&gt;
+  &lt;/div&gt;
+ &lt;/section&gt;
+ &lt;section class=&quot;panel&quot; id=&quot;sequencePanel&quot; hidden&gt;
+  &lt;div class=&quot;section-head&quot;&gt;&lt;h2&gt;Today&#x27;s sequence&lt;/h2&gt;&lt;/div&gt;
+  &lt;ul id=&quot;sequenceList&quot; class=&quot;sequence-list&quot;&gt;&lt;/ul&gt;
+ &lt;/section&gt;
+ &lt;section class=&quot;panel transition-rules&quot;&gt;
+  &lt;div class=&quot;section-head&quot;&gt;&lt;h2&gt;Sequence rules&lt;/h2&gt;&lt;/div&gt;
+  &lt;ul class=&quot;sequence-list&quot;&gt;
+   &lt;li&gt;Every session starts with Walk.&lt;/li&gt;
+   &lt;li&gt;Your highest-gait choice automatically includes all gaits below it: Walk; Walk + Trot; or Walk + Trot + Canter.&lt;/li&gt;
+   &lt;li&gt;Every included gait appears at least twice.&lt;/li&gt;
+   &lt;li&gt;Never repeat the same gait in consecutive riding segments. A Halt may separate two segments of the same gait. Walk switches to Trot when Trot is included; Trot can switch to Walk or Canter; Canter always switches to Trot.&lt;/li&gt;
+   &lt;li&gt;Random gait intervals: Walk 5–25 seconds, Trot 8–25 seconds, Canter 15–25 seconds.&lt;/li&gt;
+   &lt;li&gt;At least 3 Halts per session. Halts can happen only during Walk or Trot, never Canter.&lt;/li&gt;
+   &lt;li&gt;Each Halt lasts 5 seconds, with at least 8 seconds of riding immediately before and after.&lt;/li&gt;
+   &lt;li&gt;Every Halt must be surrounded by Walk or Trot on both sides; a Halt can never lead into Canter or come immediately after Canter.&lt;/li&gt;
+   &lt;li&gt;The sequence fits your chosen exercise duration. The 45-second preparation buffer is additional.&lt;/li&gt;
+  &lt;/ul&gt;
+ &lt;/section&gt;
+&lt;/div&gt;
+
+&lt;/main&gt;
+&lt;script&gt;
+const defaults=[
+ {gait:&#x27;Walk&#x27;,min:1,sec:30},
+ {gait:&#x27;Trot&#x27;,min:4,sec:0},
+ {gait:&#x27;Canter&#x27;,min:0,sec:30},
+ {gait:&#x27;Trot&#x27;,min:0,sec:30},
+ {gait:&#x27;Canter&#x27;,min:0,sec:30},
+ {gait:&#x27;Walk&#x27;,min:2,sec:0}
+];
+let plan=defaults.map(x=&gt;({...x})), running=false, phase=&#x27;idle&#x27;, index=0, remaining=0, countdown=0, timerId=null, wakeLock=null, audioCtx=null, startedAt=0, intervalEndsAt=0, intervalStartedAt=0, lastMinuteCue=0, lastThirtyCue=0;
+const $=id=&gt;document.getElementById(id);
+function duration(x){return Math.max(1,Number(x.min||0)*60+Number(x.sec||0))}
+function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,&#x27;0&#x27;)+&#x27;:&#x27;+String(s%60).padStart(2,&#x27;0&#x27;)}
+function speechDuration(seconds){
+ seconds=Math.max(0,Math.ceil(seconds));
+ const mins=Math.floor(seconds/60), secs=seconds%60, parts=[];
+ if(mins)parts.push(mins+&#x27; &#x27;+(mins===1?&#x27;minute&#x27;:&#x27;minutes&#x27;));
+ if(secs)parts.push(secs+&#x27; &#x27;+(secs===1?&#x27;second&#x27;:&#x27;seconds&#x27;));
+ return parts.length?parts.join(&#x27; and &#x27;):&#x27;less than a second&#x27;;
+}
+function planLabel(x){let d=duration(x),m=Math.floor(d/60),s=d%60;return (m?m+&#x27; min&#x27;:&#x27;&#x27;)+(m&amp;&amp;s?&#x27; &#x27;:&#x27;&#x27;)+(s?s+&#x27; sec&#x27;:&#x27;&#x27;)+&#x27; &#x27;+x.gait}
+function renderPlan(){
+ $(&#x27;intervals&#x27;).innerHTML=&#x27;&#x27;;
+ plan.forEach((item,i)=&gt;{
+  const row=document.createElement(&#x27;div&#x27;);row.className=&#x27;interval&#x27;;
+  row.innerHTML=`&lt;div class=&quot;num&quot;&gt;${String(i+1).padStart(2,&#x27;0&#x27;)}&lt;/div&gt;
+   &lt;select aria-label=&quot;Gait for interval ${i+1}&quot; data-field=&quot;gait&quot; data-i=&quot;${i}&quot;&gt;
+    &lt;option ${item.gait===&#x27;Walk&#x27;?&#x27;selected&#x27;:&#x27;&#x27;}&gt;Walk&lt;/option&gt;&lt;option ${item.gait===&#x27;Trot&#x27;?&#x27;selected&#x27;:&#x27;&#x27;}&gt;Trot&lt;/option&gt;&lt;option ${item.gait===&#x27;Canter&#x27;?&#x27;selected&#x27;:&#x27;&#x27;}&gt;Canter&lt;/option&gt;
+   &lt;/select&gt;
+   &lt;div style=&quot;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0&quot;&gt;
+    &lt;div class=&quot;time-wrap&quot;&gt;&lt;input aria-label=&quot;Minutes for interval ${i+1}&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;999&quot; inputmode=&quot;numeric&quot; value=&quot;${item.min}&quot; data-field=&quot;min&quot; data-i=&quot;${i}&quot;&gt;&lt;span&gt;m&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;time-wrap&quot;&gt;&lt;input aria-label=&quot;Seconds for interval ${i+1}&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;59&quot; inputmode=&quot;numeric&quot; value=&quot;${item.sec}&quot; data-field=&quot;sec&quot; data-i=&quot;${i}&quot;&gt;&lt;span&gt;s&lt;/span&gt;&lt;/div&gt;
+   &lt;/div&gt;
+   &lt;button class=&quot;remove&quot; aria-label=&quot;Remove interval ${i+1}&quot; data-remove=&quot;${i}&quot;&gt;×&lt;/button&gt;`;
+  $(&#x27;intervals&#x27;).appendChild(row);
+ });
+ $(&#x27;stepLabel&#x27;).textContent=plan.length+&#x27; interval&#x27;+(plan.length===1?&#x27;&#x27;:&#x27;s&#x27;);
+}
+$(&#x27;intervals&#x27;).addEventListener(&#x27;change&#x27;,e=&gt;{
+ const i=Number(e.target.dataset.i),f=e.target.dataset.field;
+ if(f&amp;&amp;plan[i]){plan[i][f]=f===&#x27;gait&#x27;?e.target.value:Math.max(0,Number(e.target.value)||0);if(f===&#x27;sec&#x27;)plan[i].sec=Math.min(59,plan[i].sec);if(!running)refreshReady()}
+ if(e.target.dataset.remove!==undefined){plan.splice(Number(e.target.dataset.remove),1);if(!plan.length)plan.push({gait:&#x27;Walk&#x27;,min:1,sec:0});renderPlan();refreshReady()}
+});
+$(&#x27;intervals&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{
+ if(e.target.dataset.remove!==undefined){plan.splice(Number(e.target.dataset.remove),1);if(!plan.length)plan.push({gait:&#x27;Walk&#x27;,min:1,sec:0});renderPlan();refreshReady()}
+});
+$(&#x27;addBtn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{if(running)return;let last=plan[plan.length-1]||{gait:&#x27;Walk&#x27;,min:1,sec:0};plan.push({gait:last.gait,min:last.min,sec:last.sec});renderPlan();refreshReady()});
+function refreshReady(){
+ $(&#x27;status&#x27;).textContent=&#x27;Ready when you are&#x27;;$(&#x27;gait&#x27;).textContent=&#x27;Ready to ride?&#x27;;$(&#x27;clock&#x27;).textContent=&#x27;00:00&#x27;;
+ $(&#x27;next&#x27;).textContent=plan.length?&#x27;Your first interval: &#x27;+planLabel(plan[0]):&#x27;Add an interval to begin&#x27;;
+ $(&#x27;bar&#x27;).style.width=&#x27;0%&#x27;;$(&#x27;stepLabel&#x27;).textContent=plan.length+&#x27; interval&#x27;+(plan.length===1?&#x27;&#x27;:&#x27;s&#x27;);
+}
+function ensureAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!audioCtx)audioCtx=new AC();if(audioCtx.state===&#x27;suspended&#x27;)audioCtx.resume();return audioCtx}
+function volume(){return 1}
+function beep(freq=1180,at=0,duration=.30){
+ const c=ensureAudio();if(!c)return;
+ // A bright, harmonically rich tone cuts through background music better than a sine beep.
+ [[freq,1],[freq*1.5,.28]].forEach(([hz,level])=&gt;{
+  const osc=c.createOscillator(),gain=c.createGain();osc.type=&#x27;triangle&#x27;;osc.frequency.value=hz;
+  gain.gain.setValueAtTime(0,c.currentTime+at);
+  gain.gain.linearRampToValueAtTime(.92*volume()*level,c.currentTime+at+.008);
+  gain.gain.exponentialRampToValueAtTime(.001,c.currentTime+at+duration);
+  osc.connect(gain);gain.connect(c.destination);osc.start(c.currentTime+at);osc.stop(c.currentTime+at+duration+.02);
+ });
+}
+function chime(){
+ const c=ensureAudio();if(!c)return;
+ // Three quick, bright layered bell strikes for each 30-second milestone.
+ const start=c.currentTime;
+ [0,.19,.38].forEach((strike)=&gt;{
+  [[1046,0,.19,.85],[1568,.012,.22,.72],[2093,.025,.17,.48]].forEach(([freq,offset,length,level])=&gt;{
+   const osc=c.createOscillator(),gain=c.createGain();
+   osc.type=&#x27;triangle&#x27;;osc.frequency.value=freq;
+   gain.gain.setValueAtTime(0,start+strike+offset);
+   gain.gain.linearRampToValueAtTime(.98*volume()*level,start+strike+offset+.006);
+   gain.gain.exponentialRampToValueAtTime(.001,start+strike+offset+length);
+   osc.connect(gain);gain.connect(c.destination);
+   osc.start(start+strike+offset);osc.stop(start+strike+offset+length+.02);
+  });
+ });
+}
+function speak(text){
+ if(!(&#x27;speechSynthesis&#x27;in window))return;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=&#x27;en-GB&#x27;;u.volume=1;u.rate=.86;u.pitch=1.02;
+ const voices=speechSynthesis.getVoices();const preferred=voices.find(v=&gt;/en-GB/i.test(v.lang)&amp;&amp;/serena|kate|susan|libby|sonia|hazel|female/i.test(v.name))||voices.find(v=&gt;/en-GB/i.test(v.lang));if(preferred)u.voice=preferred;speechSynthesis.speak(u);
+}
+function startRide(){
+ if(running||!plan.length)return;
+ // Validate and freeze the plan while a ride is underway.
+ plan=plan.map(x=&gt;({gait:x.gait,min:Math.max(0,Number(x.min)||0),sec:Math.min(59,Math.max(0,Number(x.sec)||0))}));
+ if(plan.some(x=&gt;duration(x)&lt;1)){alert(&#x27;Each interval needs to be at least one second.&#x27;);return}
+ renderPlan();running=true;index=0;phase=&#x27;active&#x27;;ensureAudio();requestWakeLock();$(&#x27;startBtn&#x27;).disabled=true;$(&#x27;endBtn&#x27;).disabled=false;
+ tick.lastCount=undefined;tick.lastBeep=undefined;
+ clearInterval(timerId);beginInterval();timerId=setInterval(tick,200);tick();
+}
+function beginInterval(){
+ phase=&#x27;active&#x27;;remaining=duration(plan[index]);intervalStartedAt=Date.now();lastMinuteCue=0;lastThirtyCue=0;intervalEndsAt=intervalStartedAt+remaining*1000;
+ $(&#x27;status&#x27;).textContent=&#x27;NOW RIDING&#x27;;$(&#x27;gait&#x27;).textContent=plan[index].gait;$(&#x27;next&#x27;).textContent=(index+1&lt;plan.length?&#x27;Next: &#x27;+planLabel(plan[index+1]):&#x27;Final interval&#x27;);
+ speak(plan[index].gait);
+}
+function tick(){
+ if(!running)return;
+ const now=Date.now();
+ if(phase===&#x27;countdown&#x27;){
+  const elapsed=Math.floor((now-startedAt)/1000),left=Math.max(0,10-elapsed);$(&#x27;clock&#x27;).textContent=fmt(left);$(&#x27;bar&#x27;).style.width=((10-left)*10)+&#x27;%&#x27;;
+  if(left&gt;0&amp;&amp;left&lt;=10&amp;&amp;left!==tick.lastCount){tick.lastCount=left;if(left&gt;=6){beep(1120,0,.24);}else{speak([&#x27;five&#x27;,&#x27;four&#x27;,&#x27;three&#x27;,&#x27;two&#x27;,&#x27;one&#x27;][5-left]);}}
+  if(left===0){tick.lastCount=undefined;beginInterval()}
+ }else if(phase===&#x27;active&#x27;){
+  remaining=Math.max(0,Math.ceil((intervalEndsAt-now)/1000));$(&#x27;clock&#x27;).textContent=fmt(remaining);
+  const elapsedSeconds=Math.floor((now-intervalStartedAt)/1000);
+  const halfMinuteMark=Math.floor(elapsedSeconds/30);
+  if(halfMinuteMark&gt;lastThirtyCue &amp;&amp; halfMinuteMark*30&lt;duration(plan[index])){
+   lastThirtyCue=halfMinuteMark;
+   chime();
+  }
+  let elapsedMinutes=Math.floor(elapsedSeconds/60);
+  if(elapsedMinutes&gt;lastMinuteCue &amp;&amp; elapsedMinutes*60&lt;duration(plan[index])){
+   lastMinuteCue=elapsedMinutes;
+   const leftSeconds=Math.max(0,duration(plan[index])-elapsedSeconds);
+   speak(speechDuration(elapsedSeconds)+&#x27; elapsed, &#x27;+speechDuration(leftSeconds)+&#x27; remaining&#x27;);
+  }
+  let total=duration(plan[index]);$(&#x27;bar&#x27;).style.width=((total-remaining)/total*100)+&#x27;%&#x27;;
+  if(remaining&lt;=10&amp;&amp;remaining&gt;0&amp;&amp;remaining!==tick.lastBeep){
+   tick.lastBeep=remaining;
+   if(remaining&gt;=6){beep(1120,0,.24);}
+   else{speak([&#x27;five&#x27;,&#x27;four&#x27;,&#x27;three&#x27;,&#x27;two&#x27;,&#x27;one&#x27;][5-remaining]);}
+  }
+  if(remaining===0){
+   tick.lastBeep=undefined;index++;
+   if(index&gt;=plan.length){finishRide(true);return}
+   // Move straight into the next gait: its countdown has already happened
+   // during the final 10 seconds of the interval that just ended.
+   beginInterval();
+  }
+ }
+}
+function finishRide(completed=false){
+ running=false;phase=&#x27;idle&#x27;;clearInterval(timerId);timerId=null;if(&#x27;speechSynthesis&#x27;in window)speechSynthesis.cancel();releaseWakeLock();$(&#x27;startBtn&#x27;).disabled=false;$(&#x27;endBtn&#x27;).disabled=true;
+ if(completed){$(&#x27;status&#x27;).textContent=&#x27;RIDE COMPLETE&#x27;;$(&#x27;gait&#x27;).textContent=&#x27;Well done, Elio!&#x27;;$(&#x27;clock&#x27;).textContent=&#x27;00:00&#x27;;$(&#x27;next&#x27;).textContent=&#x27;You completed all &#x27;+plan.length+&#x27; intervals.&#x27;;beep(880);setTimeout(()=&gt;beep(1175),180)}
+ else{$(&#x27;status&#x27;).textContent=&#x27;RIDE ENDED&#x27;;$(&#x27;gait&#x27;).textContent=&#x27;Good work&#x27;;$(&#x27;next&#x27;).textContent=&#x27;Ride ended. Ready when you are?&#x27;;}
+ $(&#x27;bar&#x27;).style.width=completed?&#x27;100%&#x27;:&#x27;0%&#x27;;
+}
+$(&#x27;startBtn&#x27;).addEventListener(&#x27;click&#x27;,startRide);$(&#x27;endBtn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{if(running)finishRide(false)});
+
+
+// ---------------- Random transition practice ----------------
+let transitionsRunning=false, transitionTimer=null, transitionSchedule=[], transitionIndex=0;
+let transitionSegmentStart=0, transitionSegmentEnd=0, transitionStartedAt=0, transitionElapsed=0;
+let transitionCueAt=null, transitionWakeLock=null, transitionPhase=&#x27;idle&#x27;, prepStartedAt=0, prepLastCue=undefined, transitionPrepSeconds=45;
+const t$=id=&gt;document.getElementById(id);
+function transitionTotalSeconds(){
+ const m=Math.max(0,Math.min(60,Number.parseInt(t$(&#x27;transitionMinutes&#x27;).value,10)||0));
+ const s=Math.max(0,Math.min(59,Number.parseInt(t$(&#x27;transitionSeconds&#x27;).value,10)||0));
+ return m*60+s;
+}
+function transitionGaits(){
+ const highest=t$(&#x27;highestGait&#x27;).value;
+ return highest===&#x27;Walk&#x27;?[&#x27;Walk&#x27;]:highest===&#x27;Trot&#x27;?[&#x27;Walk&#x27;,&#x27;Trot&#x27;]:[&#x27;Walk&#x27;,&#x27;Trot&#x27;,&#x27;Canter&#x27;];
+}
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function shuffle(a){for(let i=a.length-1;i&gt;0;i--){const j=randInt(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function legalNext(previous,selected){
+ if(previous===&#x27;Walk&#x27;)return selected.includes(&#x27;Trot&#x27;)?[&#x27;Trot&#x27;]:[];
+ if(previous===&#x27;Canter&#x27;)return [&#x27;Trot&#x27;];
+ if(previous===&#x27;Trot&#x27;)return selected.filter(g=&gt;g===&#x27;Walk&#x27;||g===&#x27;Canter&#x27;);
+ return [&#x27;Walk&#x27;];
+}
+function gaitBounds(g){return g===&#x27;Walk&#x27;?[5,25]:g===&#x27;Trot&#x27;?[8,25]:[15,25];}
+function buildRandomGaitBlocks(total,selected){
+ const mins={Walk:5,Trot:8,Canter:15};
+ const memo=new Set();
+ // Every session begins with a real Walk interval, regardless of randomization.
+ const firstDuration=randInt(5,Math.min(25,total));
+ function solve(left,previous,previousDuration,counts,haltSlots,blocks){
+  if(left===0){
+   return selected.every(g=&gt;(counts[g]||0)&gt;=2)&amp;&amp;haltSlots&gt;=3?blocks:null;
+  }
+  if(left&lt;0||blocks.length&gt;Math.ceil(total/5))return null;
+  const key=[left,previous||&#x27;-&#x27;,previousDuration||0,counts.Walk||0,counts.Trot||0,counts.Canter||0,haltSlots].join(&#x27;|&#x27;);
+  if(memo.has(key))return null;
+  let candidates=previous?legalNext(previous,selected):selected.slice();
+  candidates=shuffle(candidates.slice());
+  for(const g of candidates){
+   const min=mins[g],max=Math.min(25,left);
+   if(max&lt;min)continue;
+   const durations=shuffle(Array.from({length:max-min+1},(_,i)=&gt;min+i));
+   for(const d of durations){
+    // A possible Halt can sit at the boundary after a Walk/Trot segment,
+    // provided both adjacent gait segments give at least 8 seconds of buffer.
+    const createsHaltSlot=(previous===&#x27;Walk&#x27;||previous===&#x27;Trot&#x27;)&amp;&amp;(g===&#x27;Walk&#x27;||g===&#x27;Trot&#x27;)&amp;&amp;previousDuration&gt;=8&amp;&amp;d&gt;=8;
+    const nextHaltSlots=haltSlots+(createsHaltSlot?1:0);
+    const nextCounts={...counts,[g]:Math.min(2,(counts[g]||0)+1)};
+    const result=solve(left-d,g,d,nextCounts,nextHaltSlots,blocks.concat([{gait:g,duration:d}]));
+    if(result)return result;
+   }
+  }
+  memo.add(key);return null;
+ }
+ if(total&lt;firstDuration)return null;
+ const remainder=solve(total-firstDuration,&#x27;Walk&#x27;,firstDuration,{Walk:1},0,[]);
+ return remainder?[{gait:&#x27;Walk&#x27;,duration:firstDuration},...remainder]:null;
+}
+function buildWalkOnlySchedule(total){
+ // Walk-only practice repeats Walk only when a 5-second Halt separates the blocks.
+ // Choose enough Halts that every Walk block remains within the 8–25 second range.
+ const minHalts=Math.max(3,Math.ceil((total-25)/30));
+ const maxHalts=Math.floor((total-8)/13);
+ if(maxHalts&lt;minHalts)return null;
+ const haltCount=randInt(minHalts,Math.min(maxHalts,minHalts+3));
+ const segmentCount=haltCount+1;
+ const ridingSeconds=total-haltCount*5;
+ const durations=Array(segmentCount).fill(8);
+ let extra=ridingSeconds-segmentCount*8;
+ const order=shuffle(Array.from({length:segmentCount},(_,i)=&gt;i));
+ for(const i of order){const add=Math.min(17,extra);durations[i]+=add;extra-=add;if(extra===0)break;}
+ if(extra!==0)return null;
+ const blocks=[];
+ durations.forEach((duration,i)=&gt;{blocks.push({gait:&#x27;Walk&#x27;,duration});if(i&lt;haltCount)blocks.push({gait:&#x27;Halt&#x27;,duration:5});});
+ return blocks;
+}
+function addRandomHalts(blocks){
+ // Insert three 5-second Halt blocks at legal gait boundaries. The adjacent
+ // gait segments retain at least 8 seconds each; they may be the same or differ.
+ const eligible=[];
+ for(let i=0;i&lt;blocks.length-1;i++){
+  const before=blocks[i],after=blocks[i+1];
+  if((before.gait===&#x27;Walk&#x27;||before.gait===&#x27;Trot&#x27;)&amp;&amp;(after.gait===&#x27;Walk&#x27;||after.gait===&#x27;Trot&#x27;)&amp;&amp;before.duration&gt;=8&amp;&amp;after.duration&gt;=8)eligible.push(i);
+ }
+ if(eligible.length&lt;3)return null;
+ const chosen=new Set(shuffle(eligible).slice(0,3));
+ const out=[];
+ blocks.forEach((b,i)=&gt;{
+  out.push(b);
+  if(chosen.has(i))out.push({gait:&#x27;Halt&#x27;,duration:5});
+ });
+ return out;
+}
+function makeTransitionSchedule(){
+ const selected=transitionGaits(),total=transitionTotalSeconds();
+ if(selected.length===1){
+  const walkOnly=buildWalkOnlySchedule(total);
+  if(!walkOnly){alert(&#x27;Choose at least 47 seconds for Walk-only practice so three 5-second Halts and the 8–25 second Walk intervals can fit.&#x27;);return null;}
+  return walkOnly;
+ }
+ const minimum=15+2*gaitBounds(&#x27;Walk&#x27;)[0]+(selected.includes(&#x27;Trot&#x27;)?2*gaitBounds(&#x27;Trot&#x27;)[0]:0)+(selected.includes(&#x27;Canter&#x27;)?2*gaitBounds(&#x27;Canter&#x27;)[0]:0);
+ if(total&lt;minimum){alert(&#x27;Choose at least &#x27;+fmt(minimum)+&#x27; so every included gait can appear at least twice and three Halts can fit.&#x27;);return null;}
+ const blocks=buildRandomGaitBlocks(total-15,selected);
+ if(!blocks){alert(&#x27;That duration is too short to fit every included gait at least twice, three Halts with 8-second buffers, and all required transition rules. Try adding time or choosing a lower highest gait.&#x27;);return null;}
+ const withHalts=addRandomHalts(blocks);
+ if(!withHalts){alert(&#x27;That duration cannot fit three Halts with 8-second buffers on both sides. Try adding time or choosing a lower highest gait.&#x27;);return null;}
+ return withHalts;
+}
+function renderTransitionSchedule(){
+ const panel=t$(&#x27;sequencePanel&#x27;),list=t$(&#x27;sequenceList&#x27;);list.innerHTML=&#x27;&#x27;;
+ transitionSchedule.forEach(b=&gt;{const row=document.createElement(&#x27;li&#x27;);row.className=&#x27;sequence-row&#x27;;const label=document.createElement(&#x27;span&#x27;);label.textContent=b.gait+&#x27; · &#x27;+b.duration+&#x27; seconds&#x27;;row.appendChild(label);list.appendChild(row);});
+ panel.hidden=!transitionSchedule.length;
+}
+function transitionSpeak(text,onFinished){
+ if(!(&#x27;speechSynthesis&#x27;in window)){if(onFinished)onFinished();return;}
+ const u=new SpeechSynthesisUtterance(text);u.lang=&#x27;en-GB&#x27;;u.volume=1;u.rate=.86;u.pitch=1.02;
+ const voices=speechSynthesis.getVoices();const preferred=voices.find(v=&gt;/en-GB/i.test(v.lang)&amp;&amp;/serena|kate|susan|libby|sonia|hazel|female/i.test(v.name))||voices.find(v=&gt;/en-GB/i.test(v.lang));if(preferred)u.voice=preferred;
+ if(onFinished)u.onend=onFinished;
+ speechSynthesis.speak(u);
+}
+function transitionBeginSegment(){
+ const b=transitionSchedule[transitionIndex];if(!b){finishTransitions(true);return;}
+ transitionPhase=&#x27;active&#x27;;transitionSegmentStart=Date.now();transitionSegmentEnd=transitionSegmentStart+b.duration*1000;transitionCueAt=null;
+ t$(&#x27;transitionStatus&#x27;).textContent=b.gait===&#x27;Halt&#x27;?&#x27;HALT&#x27;:&#x27;NOW RIDING&#x27;;t$(&#x27;transitionGait&#x27;).textContent=b.gait;
+ const next=transitionSchedule[transitionIndex+1];
+ t$(&#x27;transitionNext&#x27;).textContent=next?&#x27;Next: &#x27;+(next.gait===&#x27;Halt&#x27;?&#x27;Halt&#x27;:&#x27;Switch to &#x27;+next.gait):&#x27;Final interval&#x27;;
+ // The first-entry chime plays only after the spoken gait announcement finishes.
+ if(transitionIndex===0)transitionSpeak(b.gait===&#x27;Halt&#x27;?&#x27;Halt&#x27;:b.gait,()=&gt;chime());
+}
+function transitionTick(){
+ if(!transitionsRunning)return;
+ const now=Date.now(),total=transitionTotalSeconds();
+ if(transitionPhase===&#x27;prep&#x27;){
+  const elapsed=Math.floor((now-prepStartedAt)/1000),left=Math.max(0,transitionPrepSeconds-elapsed);
+  t$(&#x27;transitionClock&#x27;).textContent=fmt(left);t$(&#x27;transitionBar&#x27;).style.width=((transitionPrepSeconds-left)/transitionPrepSeconds*100)+&#x27;%&#x27;;
+  t$(&#x27;transitionStatus&#x27;).textContent=left&gt;10?&#x27;GET READY&#x27;:&#x27;COUNTDOWN&#x27;;
+  t$(&#x27;transitionGait&#x27;).textContent=&#x27;Starting: &#x27;+transitionSchedule[0].gait;
+  t$(&#x27;transitionNext&#x27;).textContent=left&gt;10?transitionPrepSeconds+&#x27;-second preparation buffer · Your sequence is listed below&#x27;:&#x27;Get ready to begin&#x27;;
+  if(left&lt;=10&amp;&amp;left&gt;0&amp;&amp;left!==prepLastCue){
+   prepLastCue=left;
+   if(left&gt;=6){beep(1120,0,.24);}
+   else{transitionSpeak([&#x27;five&#x27;,&#x27;four&#x27;,&#x27;three&#x27;,&#x27;two&#x27;,&#x27;one&#x27;][5-left]);}
+  }
+  if(left===0){prepLastCue=undefined;transitionStartedAt=Date.now();transitionElapsed=0;transitionBeginSegment();}
+  return;
+ }
+ if(transitionPhase!==&#x27;active&#x27;)return;
+ transitionElapsed=Math.min(total,Math.floor((now-transitionStartedAt)/1000));
+ const remaining=Math.max(0,Math.ceil((transitionSegmentEnd-now)/1000));
+ const next=transitionSchedule[transitionIndex+1];
+ t$(&#x27;transitionClock&#x27;).textContent=fmt(Math.max(0,total-transitionElapsed));
+ t$(&#x27;transitionBar&#x27;).style.width=(transitionElapsed/total*100)+&#x27;%&#x27;;
+ if(next&amp;&amp;remaining&lt;=5&amp;&amp;remaining&gt;0&amp;&amp;transitionCueAt!==remaining){
+  transitionCueAt=remaining;
+  const number=[&#x27;five&#x27;,&#x27;four&#x27;,&#x27;three&#x27;,&#x27;two&#x27;,&#x27;one&#x27;][5-remaining];
+  transitionSpeak(remaining===5?(next.gait===&#x27;Halt&#x27;?&#x27;Halt. Five&#x27;:&#x27;Switch to &#x27;+next.gait+&#x27;. Five&#x27;):number,remaining===1?()=&gt;chime():undefined);
+ }
+ if(remaining===0){transitionIndex++;if(transitionIndex&gt;=transitionSchedule.length){finishTransitions(true);return;}transitionBeginSegment();}
+}
+function startTransitions(){
+ if(transitionsRunning)return;
+ const schedule=makeTransitionSchedule();if(!schedule)return;
+ transitionSchedule=schedule;transitionIndex=0;transitionsRunning=true;transitionPhase=&#x27;prep&#x27;;transitionElapsed=0;prepStartedAt=Date.now();prepLastCue=undefined;transitionPrepSeconds=transitionGaits().length===1?30:45;
+ ensureAudio();requestWakeLock();t$(&#x27;transitionStartBtn&#x27;).disabled=true;t$(&#x27;transitionEndBtn&#x27;).disabled=false;
+ t$(&#x27;transitionStepLabel&#x27;).textContent=fmt(transitionTotalSeconds())+&#x27; exercise&#x27;;renderTransitionSchedule();
+ t$(&#x27;transitionStatus&#x27;).textContent=&#x27;GET READY&#x27;;t$(&#x27;transitionGait&#x27;).textContent=&#x27;Starting: &#x27;+transitionSchedule[0].gait;
+ t$(&#x27;transitionClock&#x27;).textContent=fmt(transitionPrepSeconds);t$(&#x27;transitionNext&#x27;).textContent=transitionPrepSeconds+&#x27;-second preparation buffer · Your sequence is listed below&#x27;;t$(&#x27;transitionBar&#x27;).style.width=&#x27;0%&#x27;;
+ transitionSpeak(transitionPrepSeconds===30?&#x27;Your walk-only sequence is ready. You have thirty seconds to prepare.&#x27;:&#x27;Your transition sequence is ready. You have forty-five seconds to prepare.&#x27;);
+ clearInterval(transitionTimer);transitionTimer=setInterval(transitionTick,100);transitionTick();
+}
+function finishTransitions(completed=false){
+ transitionsRunning=false;transitionPhase=&#x27;idle&#x27;;clearInterval(transitionTimer);transitionTimer=null;if(&#x27;speechSynthesis&#x27;in window)speechSynthesis.cancel();releaseWakeLock();
+ t$(&#x27;transitionStartBtn&#x27;).disabled=false;t$(&#x27;transitionEndBtn&#x27;).disabled=true;
+ t$(&#x27;transitionStatus&#x27;).textContent=completed?&#x27;SESSION COMPLETE&#x27;:&#x27;SESSION ENDED&#x27;;
+ t$(&#x27;transitionGait&#x27;).textContent=completed?&#x27;Well done!&#x27;:&#x27;Good work&#x27;;
+ t$(&#x27;transitionClock&#x27;).textContent=fmt(Math.max(0,transitionTotalSeconds()-transitionElapsed));
+ t$(&#x27;transitionNext&#x27;).textContent=completed?&#x27;You completed your random transition practice.&#x27;:&#x27;Ready when you are?&#x27;;
+ t$(&#x27;transitionBar&#x27;).style.width=completed?&#x27;100%&#x27;:(transitionElapsed/Math.max(1,transitionTotalSeconds())*100)+&#x27;%&#x27;;
+ if(completed){beep(880);setTimeout(()=&gt;beep(1175),180);}
+}
+t$(&#x27;transitionStartBtn&#x27;).addEventListener(&#x27;click&#x27;,startTransitions);
+t$(&#x27;transitionEndBtn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{if(transitionsRunning)finishTransitions(false);});
+[&#x27;transitionMinutes&#x27;,&#x27;transitionSeconds&#x27;].forEach(id=&gt;t$(id).addEventListener(&#x27;change&#x27;,()=&gt;{if(!transitionsRunning){t$(&#x27;transitionClock&#x27;).textContent=fmt(transitionTotalSeconds());t$(&#x27;transitionStepLabel&#x27;).textContent=fmt(transitionTotalSeconds())+&#x27; total&#x27;;}}));
+function showElioSubpage(which){
+ const rehab=which===&#x27;rehab&#x27;;t$(&#x27;rehabPage&#x27;).hidden=!rehab;t$(&#x27;transitionsPage&#x27;).hidden=rehab;
+ t$(&#x27;rehabTab&#x27;).classList.toggle(&#x27;active&#x27;,rehab);t$(&#x27;transitionsTab&#x27;).classList.toggle(&#x27;active&#x27;,!rehab);
+ t$(&#x27;rehabTab&#x27;).setAttribute(&#x27;aria-selected&#x27;,String(rehab));t$(&#x27;transitionsTab&#x27;).setAttribute(&#x27;aria-selected&#x27;,String(!rehab));
+}
+t$(&#x27;rehabTab&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;showElioSubpage(&#x27;rehab&#x27;));
+t$(&#x27;transitionsTab&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;showElioSubpage(&#x27;transitions&#x27;));
+t$(&#x27;transitionClock&#x27;).textContent=fmt(transitionTotalSeconds());
+t$(&#x27;transitionStepLabel&#x27;).textContent=fmt(transitionTotalSeconds())+&#x27; total&#x27;;
+
+async function requestWakeLock(){try{if(&#x27;wakeLock&#x27;in navigator)wakeLock=await navigator.wakeLock.request(&#x27;screen&#x27;)}catch(e){}}
+async function releaseWakeLock(){try{if(wakeLock){await wakeLock.release();wakeLock=null}}catch(e){}}
+document.addEventListener(&#x27;visibilitychange&#x27;,()=&gt;{if(document.visibilityState===&#x27;visible&#x27;&amp;&amp;running)requestWakeLock()});
+window.addEventListener(&#x27;pageshow&#x27;,()=&gt;{if(running)requestWakeLock()});
+window.addEventListener(&#x27;focus&#x27;,()=&gt;{if(running)requestWakeLock()});
+renderPlan();refreshReady();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></div>
 </main>
 <script>
 (() => {
@@ -138,18 +636,43 @@ button{font-family:inherit}
   const presets=[...document.querySelectorAll('.preset')];
   const panel=$('timerPanel'), statusEl=$('status'), clock=$('clock'), note=$('phaseNote'), bar=$('progressBar');
   const roundCount=$('roundCount'), startBtn=$('startBtn'), endBtn=$('endBtn');
-  const tabataTab=$('tabataTab'), plankTab=$('plankTab'), tabataPage=$('tabataPage'), plankPage=$('plankPage');
+  const tabataTab=$('tabataTab'), plankTab=$('plankTab'), elioTab=$('elioTab');
+  const tabataPage=$('tabataPage'), plankPage=$('plankPage'), elioPage=$('elioPage');
+  const elioFrame=$('elioFrame');
+  function resizeElioFrame(){
+    try {
+      const doc=elioFrame.contentDocument;
+      if(!doc) return;
+      const needed=Math.max(window.innerHeight-110,doc.documentElement.scrollHeight,doc.body.scrollHeight);
+      elioFrame.style.height=needed+'px';
+    } catch(e) {}
+  }
+  elioFrame.addEventListener('load',()=>{
+    resizeElioFrame();
+    try {
+      const doc=elioFrame.contentDocument;
+      if(doc && 'ResizeObserver' in window){
+        const observer=new ResizeObserver(resizeElioFrame);
+        observer.observe(doc.documentElement);
+        observer.observe(doc.body);
+      }
+    } catch(e) {}
+  });
+  window.addEventListener('resize',resizeElioFrame);
   function showPage(page) {
-    const isTabata=page==='tabata';
+    const isTabata=page==='tabata', isPlank=page==='plank', isElio=page==='elio';
     tabataPage.hidden=!isTabata;
-    plankPage.hidden=isTabata;
-    tabataTab.classList.toggle('active',isTabata);
-    plankTab.classList.toggle('active',!isTabata);
-    tabataTab.setAttribute('aria-selected',String(isTabata));
-    plankTab.setAttribute('aria-selected',String(!isTabata));
+    plankPage.hidden=!isPlank;
+    elioPage.hidden=!isElio;
+    [[tabataTab,isTabata],[plankTab,isPlank],[elioTab,isElio]].forEach(([tab,active])=>{
+      tab.classList.toggle('active',active);
+      tab.setAttribute('aria-selected',String(active));
+    });
+    if(isElio) resizeElioFrame();
   }
   tabataTab.addEventListener('click',()=>showPage('tabata'));
   plankTab.addEventListener('click',()=>showPage('plank'));
+  elioTab.addEventListener('click',()=>showPage('elio'));
   let running=false, phase='ready', deadline=0, duration=5, completed=0, round=1, raf=0, wakeLock=null, audioCtx=null, lastCue=-1, sessionStartedAt=0;
 
   function validSeconds(input) {
