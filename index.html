@@ -151,27 +151,29 @@ header{text-align:center;padding:8px 0 20px}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
 h2{font-family:Georgia,serif;font-size:21px;margin:0;color:var(--forest)}
 .small{font-size:12px;color:var(--muted)}
+.validation-error{margin:10px 0 0;padding:10px 12px;border:1px solid #dc4545;background:#fff0f0;color:#a51f25;border-radius:10px;font-size:13px;font-weight:750;line-height:1.4}.validation-error[hidden]{display:none}
 button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}
 .add{background:#e8eddf;color:var(--forest);font-weight:800;padding:11px 14px;border-radius:13px;font-size:14px;min-height:44px}
-.interval{display:grid;grid-template-columns:24px 112px minmax(0,1fr) 36px;gap:7px;align-items:center;padding:10px 0;border-top:1px solid #eee9dc}
+.interval{display:grid;grid-template-columns:24px minmax(0,1fr) 42px;grid-template-rows:auto auto;gap:7px 9px;align-items:center;padding:12px 0;border-top:1px solid #eee9dc}.interval-main{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;grid-column:2;grid-row:1}.interval-time{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-column:2;grid-row:2}.drag-handle{grid-column:1;grid-row:1/3;align-self:center;display:flex;align-items:center;justify-content:center;min-height:70px;color:#879181;font-size:20px;cursor:grab;touch-action:none}.interval&gt;.remove{grid-column:3;grid-row:1 / span 2;align-self:stretch;justify-self:stretch;height:auto;min-height:70px;display:flex;align-items:center;justify-content:center;padding:0;z-index:1}.interval.dragging{opacity:.45}.interval.drop-target{border-top:3px solid var(--gold)}.interval.sequence-item{background:#f7f5ec;border-radius:12px;padding:10px;margin:8px 0;border:1px solid #e2ddcf}
 .interval:first-child{border-top:0}
 .num{color:#9a9e8c;font-size:13px;font-weight:800;text-align:center}
 select,input{font:inherit;color:var(--ink);background:#f8f6ef;border:1px solid #dcd8ca;border-radius:12px;min-width:0;width:100%;height:48px;padding:0 11px;font-size:16px}
 select{font-weight:750}
-.time-wrap{position:relative}.time-wrap input{text-align:center;padding:0 25px 0 8px;font-variant-numeric:tabular-nums}
+.time-wrap{position:relative}.time-wrap input{height:50px}.time-wrap input{text-align:center;padding:0 25px 0 8px;font-variant-numeric:tabular-nums}
 .time-wrap span{position:absolute;right:10px;top:15px;font-size:12px;color:var(--muted);pointer-events:none}
 .remove{height:42px;width:42px;border-radius:12px;background:#f5e9e4;color:#9b5145;font-size:23px}
 
+.gait-summary{padding:18px 20px}.gait-summary .section-head{margin-bottom:8px}.ride-totals{margin:0;padding:0;border-radius:0;background:transparent;border:0;text-align:left}.ride-totals&gt;strong{display:none}.totals-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:0}.totals-grid&gt;div{display:flex;align-items:center;justify-content:space-between;padding:10px 2px;border-top:1px solid #e8e3d6}.totals-grid&gt;div:first-child{border-top:0}.totals-grid span{font-size:17px;color:var(--forest);font-weight:800}.totals-grid b{font-size:20px;font-weight:850;font-variant-numeric:tabular-nums;color:var(--forest)}.ready-panel .ready-heading{display:none;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.ready-heading h2{color:#fff5df}.ready-heading .small{color:#d5ddcf}.ready-panel .controls{margin-top:12px;padding-top:0;border-top:0}
 .timer{background:var(--forest);color:#fffdf4;text-align:center;padding:22px 18px;border-radius:24px;margin-bottom:15px;box-shadow:0 8px 20px #26382d24}
 .status{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#c9d3c1;font-weight:800}
 .gait{font-family:Georgia,serif;font-size:32px;margin:8px 0 0;color:#fff5df}
 .clock{font-size:68px;line-height:1.1;font-weight:750;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:7px 0}
-.next{color:#d5ddcf;font-size:14px;min-height:22px}
-.progress{height:7px;border-radius:10px;background:#536456;overflow:hidden;margin:18px 2px 0}
+.next{display:none}
+.progress{display:none}
 .progress&gt;div{height:100%;width:0;background:var(--gold);transition:width .2s linear}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .start,.end{min-height:64px;border-radius:18px;font-size:19px;font-weight:850;letter-spacing:.3px}
-.start{background:var(--gold);color:#263329}.end{background:var(--red);color:white}
+.start{background:#f5cf62;color:#1f2b20;box-shadow:0 4px 0 #b58b31,0 0 18px rgba(245,207,98,.22)}.start:active{transform:translateY(1px);box-shadow:0 2px 0 #b58b31}.end{background:var(--red);color:white}
 .start:disabled,.end:disabled{opacity:.4}
 
 .footer{text-align:center;color:#879181;font-size:11px;letter-spacing:1.2px;margin:19px 0 0}
@@ -186,9 +188,13 @@ select{font-weight:750}
 .transition-help{line-height:1.5;margin:13px 2px 0}
 .sequence-list{display:grid;gap:7px;padding-left:22px;margin:0}.sequence-list li{display:list-item;list-style:disc}.sequence-row{display:list-item}
 .sequence-row{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;border-radius:10px;background:#f8f6ef;font-size:14px}
+.sequence-row.prep-time-row{background:#dceeff;color:#164b7a;border:1px solid #8fc5f2;font-weight:400}
 .sequence-row strong{color:var(--forest)}
 
-@media(max-width:380px){.app{padding-left:12px;padding-right:12px}.panel{padding:14px}.interval{grid-template-columns:20px 104px minmax(0,1fr) 34px;gap:5px}.interval select{padding:0 7px;font-size:14px}.remove{width:34px;height:42px}.clock{font-size:60px}}
+@media(max-width:380px){.app{padding-left:12px;padding-right:12px}.panel{padding:14px}.interval{grid-template-columns:22px minmax(0,1fr) 38px;gap:6px}.interval&gt;.remove{width:38px;min-height:70px}.interval select{padding:0 9px;font-size:15px}.remove{width:38px;height:44px}.clock{font-size:60px}.interval-time{gap:7px}.interval-time input{height:50px}}
+.ready-panel .ready-heading{display:none!important}.ready-panel .status:empty{display:none!important}
+
+.totals-grid .total-row{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);font-weight:400}.totals-grid .total-row span{font-weight:400}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -209,53 +215,67 @@ select{font-weight:750}
   &lt;h2&gt;Your ride plan&lt;/h2&gt;
  &lt;/div&gt;
  &lt;div id=&quot;intervals&quot;&gt;&lt;/div&gt;
- &lt;div style=&quot;display:flex;justify-content:center;margin-top:12px&quot;&gt;
+ &lt;div style=&quot;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px&quot;&gt;
   &lt;button class=&quot;add&quot; id=&quot;addBtn&quot;&gt;＋ Add interval&lt;/button&gt;
+  &lt;button class=&quot;add&quot; id=&quot;addSequenceBtn&quot;&gt;＋ Add transition sequence&lt;/button&gt;
  &lt;/div&gt;
+ &lt;section id=&quot;sequenceBuilder&quot; hidden style=&quot;margin-top:14px;padding:13px;background:#f4f0e5;border-radius:14px&quot;&gt;
+  &lt;strong style=&quot;display:block;margin-bottom:10px;color:var(--forest)&quot;&gt;Build a transition sequence&lt;/strong&gt;
+  &lt;label style=&quot;display:block;font-size:12px;font-weight:750;color:var(--muted);margin-bottom:6px&quot;&gt;Gaits to practice&lt;/label&gt;
+  &lt;select id=&quot;rideHighestGait&quot;&gt;&lt;option value=&quot;Walk&quot;&gt;Walk only&lt;/option&gt;&lt;option value=&quot;Trot&quot; selected&gt;Trot (Walk + Trot)&lt;/option&gt;&lt;option value=&quot;Canter&quot;&gt;Canter (Walk + Trot + Canter)&lt;/option&gt;&lt;/select&gt;
+  &lt;div class=&quot;duration-fields&quot; style=&quot;margin-top:10px&quot;&gt;&lt;label&gt;Minutes&lt;input id=&quot;rideTransitionMinutes&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;60&quot; value=&quot;3&quot; inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;&lt;label&gt;Seconds&lt;input id=&quot;rideTransitionSeconds&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;59&quot; value=&quot;0&quot; inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;&lt;/div&gt;
+  &lt;div id=&quot;rideTransitionLengthError&quot; class=&quot;validation-error&quot; role=&quot;alert&quot; aria-live=&quot;assertive&quot; hidden&gt;&lt;/div&gt;
+  &lt;div style=&quot;display:flex;gap:8px;margin-top:10px&quot;&gt;&lt;button class=&quot;add&quot; id=&quot;confirmSequenceBtn&quot;&gt;Add to ride plan&lt;/button&gt;&lt;button class=&quot;add&quot; id=&quot;cancelSequenceBtn&quot;&gt;Cancel&lt;/button&gt;&lt;/div&gt;
+ &lt;/section&gt;
 &lt;/section&gt;
 
-&lt;section class=&quot;timer&quot; aria-live=&quot;polite&quot;&gt;
- &lt;div class=&quot;status&quot; id=&quot;status&quot;&gt;Ready when you are&lt;/div&gt;
+&lt;section class=&quot;panel gait-summary&quot; aria-live=&quot;polite&quot;&gt;
+ &lt;div class=&quot;section-head&quot;&gt;&lt;h2&gt;Total planned gait time&lt;/h2&gt;&lt;/div&gt;
+ &lt;div class=&quot;ride-totals&quot; id=&quot;rideTotals&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section class=&quot;timer ready-panel&quot; aria-live=&quot;polite&quot;&gt;
+ &lt;div class=&quot;ready-heading&quot;&gt;&lt;h2&gt;Ready to ride&lt;/h2&gt;&lt;span class=&quot;small&quot; id=&quot;stepLabel&quot;&gt;6 intervals&lt;/span&gt;&lt;/div&gt;
+ &lt;div class=&quot;status&quot; id=&quot;status&quot;&gt;&lt;/div&gt;
  &lt;div class=&quot;gait&quot; id=&quot;gait&quot;&gt;Ready to ride?&lt;/div&gt;
  &lt;div class=&quot;clock&quot; id=&quot;clock&quot;&gt;00:00&lt;/div&gt;
  &lt;div class=&quot;next&quot; id=&quot;next&quot;&gt;Your first interval: 1 min Walk&lt;/div&gt;
  &lt;div class=&quot;progress&quot;&gt;&lt;div id=&quot;bar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-&lt;/section&gt;
-
-&lt;section class=&quot;panel&quot;&gt;
- &lt;div class=&quot;section-head&quot;&gt;&lt;h2&gt;Ride controls&lt;/h2&gt;&lt;span class=&quot;small&quot; id=&quot;stepLabel&quot;&gt;6 intervals&lt;/span&gt;&lt;/div&gt;
  &lt;div class=&quot;controls&quot;&gt;
   &lt;button class=&quot;start&quot; id=&quot;startBtn&quot;&gt;▶ Start ride&lt;/button&gt;
   &lt;button class=&quot;end&quot; id=&quot;endBtn&quot; disabled&gt;■ End ride&lt;/button&gt;
  &lt;/div&gt;
-
 &lt;/section&gt;
 &lt;/div&gt;
 
 &lt;div id=&quot;transitionsPage&quot; hidden&gt;
  &lt;section class=&quot;panel&quot;&gt;
-  &lt;div class=&quot;section-head&quot;&gt;&lt;h2&gt;Highest gait to practice&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;section-head&quot;&gt;&lt;h2&gt;Gaits to practice&lt;/h2&gt;&lt;/div&gt;
    &lt;select id=&quot;highestGait&quot; class=&quot;highest-gait-select&quot;&gt;
    &lt;option value=&quot;Walk&quot;&gt;Walk only&lt;/option&gt;
    &lt;option value=&quot;Trot&quot; selected&gt;Trot (Walk + Trot)&lt;/option&gt;
    &lt;option value=&quot;Canter&quot;&gt;Canter (Walk + Trot + Canter)&lt;/option&gt;
   &lt;/select&gt;
-  &lt;div class=&quot;section-head&quot; style=&quot;margin-top:18px&quot;&gt;&lt;h2&gt;Session length&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;section-head&quot; style=&quot;margin-top:18px&quot;&gt;&lt;h2&gt;Preparation time&lt;/h2&gt;&lt;/div&gt;
+  &lt;div class=&quot;duration-fields&quot;&gt;
+   &lt;label&gt;Minutes&lt;input id=&quot;transitionPrepMinutes&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;30&quot; value=&quot;3&quot; inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;
+   &lt;label&gt;Seconds&lt;input id=&quot;transitionPrepExtraSeconds&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;59&quot; value=&quot;0&quot; inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;section-head&quot; style=&quot;margin-top:18px&quot;&gt;&lt;h2&gt;Transition session length&lt;/h2&gt;&lt;/div&gt;
   &lt;div class=&quot;duration-fields&quot;&gt;
    &lt;label&gt;Minutes&lt;input id=&quot;transitionMinutes&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;60&quot; value=&quot;3&quot; inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;
    &lt;label&gt;Seconds&lt;input id=&quot;transitionSeconds&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;59&quot; value=&quot;0&quot; inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;
   &lt;/div&gt;
+  &lt;div id=&quot;transitionLengthError&quot; class=&quot;validation-error&quot; role=&quot;alert&quot; aria-live=&quot;assertive&quot; hidden&gt;&lt;/div&gt;
  &lt;/section&gt;
 
- &lt;section class=&quot;timer&quot; aria-live=&quot;polite&quot;&gt;
+ &lt;section class=&quot;timer ready-panel&quot; aria-live=&quot;polite&quot;&gt;
+  &lt;div class=&quot;ready-heading&quot;&gt;&lt;h2&gt;Ready to practice?&lt;/h2&gt;&lt;span class=&quot;small&quot; id=&quot;transitionStepLabel&quot;&gt;3 minutes&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;status&quot; id=&quot;transitionStatus&quot;&gt;Ready when you are&lt;/div&gt;
   &lt;div class=&quot;gait&quot; id=&quot;transitionGait&quot;&gt;Ready to practice?&lt;/div&gt;
   &lt;div class=&quot;clock&quot; id=&quot;transitionClock&quot;&gt;03:00&lt;/div&gt;
   &lt;div class=&quot;next&quot; id=&quot;transitionNext&quot;&gt;Your random sequence will appear when you start.&lt;/div&gt;
   &lt;div class=&quot;progress&quot;&gt;&lt;div id=&quot;transitionBar&quot;&gt;&lt;/div&gt;&lt;/div&gt;
- &lt;/section&gt;
- &lt;section class=&quot;panel&quot;&gt;
-  &lt;div class=&quot;section-head&quot;&gt;&lt;h2&gt;Transition controls&lt;/h2&gt;&lt;span class=&quot;small&quot; id=&quot;transitionStepLabel&quot;&gt;3 minutes&lt;/span&gt;&lt;/div&gt;
   &lt;div class=&quot;controls&quot;&gt;
    &lt;button class=&quot;start&quot; id=&quot;transitionStartBtn&quot;&gt;▶ Start transitions&lt;/button&gt;
    &lt;button class=&quot;end&quot; id=&quot;transitionEndBtn&quot; disabled&gt;■ End session&lt;/button&gt;
@@ -273,10 +293,12 @@ select{font-weight:750}
    &lt;li&gt;Every included gait appears at least twice.&lt;/li&gt;
    &lt;li&gt;Never repeat the same gait in consecutive riding segments. A Halt may separate two segments of the same gait. Walk switches to Trot when Trot is included; Trot can switch to Walk or Canter; Canter always switches to Trot.&lt;/li&gt;
    &lt;li&gt;Random gait intervals: Walk 5–25 seconds, Trot 8–25 seconds, Canter 15–25 seconds.&lt;/li&gt;
+    &lt;li&gt;Canter cannot begin during the first 50 seconds of the transition sequence.&lt;/li&gt;
+    &lt;li&gt;Every transition into Canter must have at least 25 seconds of Trot immediately before it and at least 15 seconds of Trot immediately after it.&lt;/li&gt;
    &lt;li&gt;At least 3 Halts per session. Halts can happen only during Walk or Trot, never Canter.&lt;/li&gt;
    &lt;li&gt;Each Halt lasts 5 seconds, with at least 8 seconds of riding immediately before and after.&lt;/li&gt;
    &lt;li&gt;Every Halt must be surrounded by Walk or Trot on both sides; a Halt can never lead into Canter or come immediately after Canter.&lt;/li&gt;
-   &lt;li&gt;The sequence fits your chosen exercise duration. The 45-second preparation buffer is additional.&lt;/li&gt;
+   &lt;li&gt;Minimum transition session length: 1 minute 30 seconds for Walk-only or Walk + Trot; 3 minutes when Canter is included.&lt;/li&gt;
   &lt;/ul&gt;
  &lt;/section&gt;
 &lt;/div&gt;
@@ -284,14 +306,14 @@ select{font-weight:750}
 &lt;/main&gt;
 &lt;script&gt;
 const defaults=[
- {gait:&#x27;Walk&#x27;,min:1,sec:30},
+ {gait:&#x27;Walk&#x27;,min:5,sec:0},
  {gait:&#x27;Trot&#x27;,min:4,sec:0},
- {gait:&#x27;Canter&#x27;,min:0,sec:30},
- {gait:&#x27;Trot&#x27;,min:0,sec:30},
- {gait:&#x27;Canter&#x27;,min:0,sec:30},
+ {gait:&#x27;Canter&#x27;,min:0,sec:45},
+ {gait:&#x27;Trot&#x27;,min:1,sec:0},
+ {gait:&#x27;Canter&#x27;,min:0,sec:45},
  {gait:&#x27;Walk&#x27;,min:2,sec:0}
 ];
-let plan=defaults.map(x=&gt;({...x})), running=false, phase=&#x27;idle&#x27;, index=0, remaining=0, countdown=0, timerId=null, wakeLock=null, audioCtx=null, startedAt=0, intervalEndsAt=0, intervalStartedAt=0, lastMinuteCue=0, lastThirtyCue=0;
+let plan=defaults.map(x=&gt;({...x})), executionPlan=[], running=false, phase=&#x27;idle&#x27;, index=0, remaining=0, countdown=0, timerId=null, wakeLock=null, audioCtx=null, startedAt=0, intervalEndsAt=0, intervalStartedAt=0, lastMinuteCue=0, lastThirtyCue=0,canterTransitionAnnounced=false;
 const $=id=&gt;document.getElementById(id);
 function duration(x){return Math.max(1,Number(x.min||0)*60+Number(x.sec||0))}
 function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,&#x27;0&#x27;)+&#x27;:&#x27;+String(s%60).padStart(2,&#x27;0&#x27;)}
@@ -302,35 +324,86 @@ function speechDuration(seconds){
  if(secs)parts.push(secs+&#x27; &#x27;+(secs===1?&#x27;second&#x27;:&#x27;seconds&#x27;));
  return parts.length?parts.join(&#x27; and &#x27;):&#x27;less than a second&#x27;;
 }
-function planLabel(x){let d=duration(x),m=Math.floor(d/60),s=d%60;return (m?m+&#x27; min&#x27;:&#x27;&#x27;)+(m&amp;&amp;s?&#x27; &#x27;:&#x27;&#x27;)+(s?s+&#x27; sec&#x27;:&#x27;&#x27;)+&#x27; &#x27;+x.gait}
+function planLabel(x){if(x.type===&#x27;sequence&#x27;)return &#x27;Transition sequence · &#x27;+fmt(planItemSeconds(x));let d=duration(x),m=Math.floor(d/60),s=d%60;return (m?m+&#x27; min&#x27;:&#x27;&#x27;)+(m&amp;&amp;s?&#x27; &#x27;:&#x27;&#x27;)+(s?s+&#x27; sec&#x27;:&#x27;&#x27;)+&#x27; &#x27;+x.gait}
+function planItemSeconds(x){return x.type===&#x27;sequence&#x27;?x.schedule.reduce((a,b)=&gt;a+b.duration,0):duration(x)}
+function rideTotals(){const sums={Walk:0,Trot:0,Canter:0};plan.forEach(item=&gt;{if(item.type===&#x27;sequence&#x27;){item.schedule.forEach(b=&gt;{if(sums[b.gait]!==undefined)sums[b.gait]+=b.duration;});}else if(sums[item.gait]!==undefined)sums[item.gait]+=duration(item);});return sums;}
+function updateRideTotals(){const sums=rideTotals();const total=plan.reduce((sum,item)=&gt;sum+(item.type===&#x27;sequence&#x27;?item.schedule.reduce((n,b)=&gt;n+b.duration,0):duration(item)),0);$(&#x27;rideTotals&#x27;).innerHTML=&#x27;&lt;div class=&quot;totals-grid&quot;&gt;&#x27;+[&#x27;Walk&#x27;,&#x27;Trot&#x27;,&#x27;Canter&#x27;].map(g=&gt;&#x27;&lt;div&gt;&lt;span&gt;&#x27;+g+&#x27;&lt;/span&gt;&lt;b&gt;&#x27;+fmt(sums[g])+&#x27;&lt;/b&gt;&lt;/div&gt;&#x27;).join(&#x27;&#x27;)+&#x27;&lt;div class=&quot;total-row&quot;&gt;&lt;span&gt;Total&lt;/span&gt;&lt;span&gt;&#x27;+fmt(total)+&#x27;&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&#x27;; }
 function renderPlan(){
  $(&#x27;intervals&#x27;).innerHTML=&#x27;&#x27;;
  plan.forEach((item,i)=&gt;{
-  const row=document.createElement(&#x27;div&#x27;);row.className=&#x27;interval&#x27;;
-  row.innerHTML=`&lt;div class=&quot;num&quot;&gt;${String(i+1).padStart(2,&#x27;0&#x27;)}&lt;/div&gt;
-   &lt;select aria-label=&quot;Gait for interval ${i+1}&quot; data-field=&quot;gait&quot; data-i=&quot;${i}&quot;&gt;
-    &lt;option ${item.gait===&#x27;Walk&#x27;?&#x27;selected&#x27;:&#x27;&#x27;}&gt;Walk&lt;/option&gt;&lt;option ${item.gait===&#x27;Trot&#x27;?&#x27;selected&#x27;:&#x27;&#x27;}&gt;Trot&lt;/option&gt;&lt;option ${item.gait===&#x27;Canter&#x27;?&#x27;selected&#x27;:&#x27;&#x27;}&gt;Canter&lt;/option&gt;
-   &lt;/select&gt;
-   &lt;div style=&quot;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0&quot;&gt;
-    &lt;div class=&quot;time-wrap&quot;&gt;&lt;input aria-label=&quot;Minutes for interval ${i+1}&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;999&quot; inputmode=&quot;numeric&quot; value=&quot;${item.min}&quot; data-field=&quot;min&quot; data-i=&quot;${i}&quot;&gt;&lt;span&gt;m&lt;/span&gt;&lt;/div&gt;
-    &lt;div class=&quot;time-wrap&quot;&gt;&lt;input aria-label=&quot;Seconds for interval ${i+1}&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;59&quot; inputmode=&quot;numeric&quot; value=&quot;${item.sec}&quot; data-field=&quot;sec&quot; data-i=&quot;${i}&quot;&gt;&lt;span&gt;s&lt;/span&gt;&lt;/div&gt;
-   &lt;/div&gt;
-   &lt;button class=&quot;remove&quot; aria-label=&quot;Remove interval ${i+1}&quot; data-remove=&quot;${i}&quot;&gt;×&lt;/button&gt;`;
+  const row=document.createElement(&#x27;div&#x27;);row.className=&#x27;interval&#x27;+(item.type===&#x27;sequence&#x27;?&#x27; sequence-item&#x27;:&#x27;&#x27;);row.draggable=true;row.dataset.index=i;
+  const handle=document.createElement(&#x27;div&#x27;);handle.className=&#x27;drag-handle&#x27;;handle.textContent=&#x27;⠿&#x27;;handle.title=&#x27;Drag to reorder&#x27;;handle.setAttribute(&#x27;aria-label&#x27;,&#x27;Drag to reorder&#x27;);
+  const main=document.createElement(&#x27;div&#x27;);main.className=&#x27;interval-main&#x27;;
+  const remove=document.createElement(&#x27;button&#x27;);remove.className=&#x27;remove&#x27;;remove.textContent=&#x27;×&#x27;;remove.dataset.remove=i;remove.setAttribute(&#x27;aria-label&#x27;,&#x27;Remove item &#x27;+(i+1));
+  if(item.type===&#x27;sequence&#x27;){
+   const info=document.createElement(&#x27;div&#x27;);info.style.cssText=&#x27;min-height:48px;display:flex;flex-direction:column;justify-content:center;gap:3px&#x27;;
+   info.innerHTML=&#x27;&lt;strong&gt;Transition sequence&lt;/strong&gt;&lt;span class=&quot;small&quot;&gt;&#x27;+item.highest+&#x27; · &#x27;+fmt(planItemSeconds(item))+&#x27; · &#x27;+item.schedule.length+&#x27; segments&lt;/span&gt;&#x27;;main.append(info);
+  }else{
+   const gait=document.createElement(&#x27;select&#x27;);gait.setAttribute(&#x27;aria-label&#x27;,&#x27;Gait for interval &#x27;+(i+1));gait.dataset.field=&#x27;gait&#x27;;gait.dataset.i=i;
+   [&#x27;Walk&#x27;,&#x27;Trot&#x27;,&#x27;Canter&#x27;].forEach(g=&gt;{const o=document.createElement(&#x27;option&#x27;);o.value=g;o.textContent=g;o.selected=item.gait===g;gait.append(o)});main.append(gait);
+  }
+  row.append(handle,main,remove);
+  if(item.type!==&#x27;sequence&#x27;){
+   const time=document.createElement(&#x27;div&#x27;);time.className=&#x27;interval-time&#x27;;
+   [[&#x27;min&#x27;,&#x27;m&#x27;],[&#x27;sec&#x27;,&#x27;s&#x27;]].forEach(([field,suffix])=&gt;{const wrap=document.createElement(&#x27;div&#x27;);wrap.className=&#x27;time-wrap&#x27;;const input=document.createElement(&#x27;input&#x27;);input.type=&#x27;number&#x27;;input.min=&#x27;0&#x27;;input.max=field===&#x27;sec&#x27;?&#x27;59&#x27;:&#x27;999&#x27;;input.inputMode=&#x27;numeric&#x27;;input.value=item[field];input.dataset.field=field;input.dataset.i=i;input.setAttribute(&#x27;aria-label&#x27;,field===&#x27;min&#x27;?&#x27;Minutes for interval &#x27;+(i+1):&#x27;Seconds for interval &#x27;+(i+1));const span=document.createElement(&#x27;span&#x27;);span.textContent=suffix;wrap.append(input,span);time.append(wrap)});row.append(time);
+  }
   $(&#x27;intervals&#x27;).appendChild(row);
  });
- $(&#x27;stepLabel&#x27;).textContent=plan.length+&#x27; interval&#x27;+(plan.length===1?&#x27;&#x27;:&#x27;s&#x27;);
+ $(&#x27;stepLabel&#x27;).textContent=plan.length+&#x27; item&#x27;+(plan.length===1?&#x27;&#x27;:&#x27;s&#x27;);updateRideTotals();
 }
 $(&#x27;intervals&#x27;).addEventListener(&#x27;change&#x27;,e=&gt;{
  const i=Number(e.target.dataset.i),f=e.target.dataset.field;
- if(f&amp;&amp;plan[i]){plan[i][f]=f===&#x27;gait&#x27;?e.target.value:Math.max(0,Number(e.target.value)||0);if(f===&#x27;sec&#x27;)plan[i].sec=Math.min(59,plan[i].sec);if(!running)refreshReady()}
+ if(f&amp;&amp;plan[i]&amp;&amp;plan[i].type!==&#x27;sequence&#x27;){plan[i][f]=f===&#x27;gait&#x27;?e.target.value:Math.max(0,Number(e.target.value)||0);if(f===&#x27;sec&#x27;)plan[i].sec=Math.min(59,plan[i].sec);if(!running)refreshReady();renderPlan();}
  if(e.target.dataset.remove!==undefined){plan.splice(Number(e.target.dataset.remove),1);if(!plan.length)plan.push({gait:&#x27;Walk&#x27;,min:1,sec:0});renderPlan();refreshReady()}
 });
 $(&#x27;intervals&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{
  if(e.target.dataset.remove!==undefined){plan.splice(Number(e.target.dataset.remove),1);if(!plan.length)plan.push({gait:&#x27;Walk&#x27;,min:1,sec:0});renderPlan();refreshReady()}
 });
 $(&#x27;addBtn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{if(running)return;let last=plan[plan.length-1]||{gait:&#x27;Walk&#x27;,min:1,sec:0};plan.push({gait:last.gait,min:last.min,sec:last.sec});renderPlan();refreshReady()});
+let dragFrom=null;
+$(&#x27;intervals&#x27;).addEventListener(&#x27;dragstart&#x27;,e=&gt;{const row=e.target.closest(&#x27;.interval&#x27;);if(!row||running)return;dragFrom=Number(row.dataset.index);row.classList.add(&#x27;dragging&#x27;);e.dataTransfer.effectAllowed=&#x27;move&#x27;;e.dataTransfer.setData(&#x27;text/plain&#x27;,String(dragFrom));});
+$(&#x27;intervals&#x27;).addEventListener(&#x27;dragover&#x27;,e=&gt;{const row=e.target.closest(&#x27;.interval&#x27;);if(!row||dragFrom===null)return;e.preventDefault();row.classList.add(&#x27;drop-target&#x27;);});
+$(&#x27;intervals&#x27;).addEventListener(&#x27;dragleave&#x27;,e=&gt;{const row=e.target.closest(&#x27;.interval&#x27;);if(row)row.classList.remove(&#x27;drop-target&#x27;);});
+$(&#x27;intervals&#x27;).addEventListener(&#x27;drop&#x27;,e=&gt;{const row=e.target.closest(&#x27;.interval&#x27;);if(!row||dragFrom===null)return;e.preventDefault();const to=Number(row.dataset.index);const moved=plan.splice(dragFrom,1)[0];plan.splice(to,0,moved);dragFrom=null;renderPlan();refreshReady();});
+$(&#x27;intervals&#x27;).addEventListener(&#x27;dragend&#x27;,()=&gt;{dragFrom=null;$(&#x27;intervals&#x27;).querySelectorAll(&#x27;.interval&#x27;).forEach(r=&gt;r.classList.remove(&#x27;dragging&#x27;,&#x27;drop-target&#x27;));});
+let pointerDragFrom=null;let pointerDragTarget=null;$(&#x27;intervals&#x27;).addEventListener(&#x27;pointerdown&#x27;,e=&gt;{if(!e.target.closest(&#x27;.drag-handle&#x27;)||running)return;pointerDragFrom=Number(e.target.closest(&#x27;.interval&#x27;).dataset.index);pointerDragTarget=pointerDragFrom;e.target.setPointerCapture?.(e.pointerId);});$(&#x27;intervals&#x27;).addEventListener(&#x27;pointermove&#x27;,e=&gt;{if(pointerDragFrom===null||e.pointerType===&#x27;mouse&#x27;)return;const target=document.elementFromPoint(e.clientX,e.clientY)?.closest(&#x27;.interval&#x27;);if(target){$(&#x27;intervals&#x27;).querySelectorAll(&#x27;.interval&#x27;).forEach(r=&gt;r.classList.remove(&#x27;drop-target&#x27;));target.classList.add(&#x27;drop-target&#x27;);pointerDragTarget=Number(target.dataset.index);}});$(&#x27;intervals&#x27;).addEventListener(&#x27;pointerup&#x27;,()=&gt;{if(pointerDragFrom!==null){const moved=plan.splice(pointerDragFrom,1)[0];plan.splice(pointerDragTarget,0,moved);pointerDragFrom=null;pointerDragTarget=null;renderPlan();refreshReady();}});$(&#x27;intervals&#x27;).addEventListener(&#x27;pointercancel&#x27;,()=&gt;{pointerDragFrom=null;pointerDragTarget=null;renderPlan();});
+function updateRideSequenceLengthValidation(){
+ const highest=$(&#x27;rideHighestGait&#x27;).value;
+ const required=highest===&#x27;Canter&#x27;?180:90;
+ const minutes=Math.max(0,Math.min(60,Number.parseInt($(&#x27;rideTransitionMinutes&#x27;).value,10)||0));
+ const seconds=Math.max(0,Math.min(59,Number.parseInt($(&#x27;rideTransitionSeconds&#x27;).value,10)||0));
+ const total=minutes*60+seconds;
+ const error=$(&#x27;rideTransitionLengthError&#x27;);
+ if(total&lt;required){
+  error.textContent=highest===&#x27;Canter&#x27;
+   ?&#x27;Please enter a transition session length of at least 3:00 when Canter is selected.&#x27;
+   :&#x27;Please enter a transition session length of at least 1:30 for Walk or Walk + Trot practice.&#x27;;
+  error.hidden=false;
+  $(&#x27;rideTransitionMinutes&#x27;).setAttribute(&#x27;aria-invalid&#x27;,&#x27;true&#x27;);
+  $(&#x27;rideTransitionSeconds&#x27;).setAttribute(&#x27;aria-invalid&#x27;,&#x27;true&#x27;);
+  return false;
+ }
+ error.hidden=true;
+ $(&#x27;rideTransitionMinutes&#x27;).removeAttribute(&#x27;aria-invalid&#x27;);
+ $(&#x27;rideTransitionSeconds&#x27;).removeAttribute(&#x27;aria-invalid&#x27;);
+ return true;
+}
+$(&#x27;addSequenceBtn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{if(!running){$(&#x27;sequenceBuilder&#x27;).hidden=!$(&#x27;sequenceBuilder&#x27;).hidden;if(!$(&#x27;sequenceBuilder&#x27;).hidden)updateRideSequenceLengthValidation();}});
+$(&#x27;cancelSequenceBtn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;$(&#x27;sequenceBuilder&#x27;).hidden=true);
+[&#x27;rideHighestGait&#x27;,&#x27;rideTransitionMinutes&#x27;,&#x27;rideTransitionSeconds&#x27;].forEach(id=&gt;[&#x27;input&#x27;,&#x27;change&#x27;].forEach(evt=&gt;$(id).addEventListener(evt,updateRideSequenceLengthValidation)));
+$(&#x27;confirmSequenceBtn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{
+ if(running||!updateRideSequenceLengthValidation())return;
+ t$(&#x27;highestGait&#x27;).value=$(&#x27;rideHighestGait&#x27;).value;
+ t$(&#x27;transitionMinutes&#x27;).value=$(&#x27;rideTransitionMinutes&#x27;).value;
+ t$(&#x27;transitionSeconds&#x27;).value=$(&#x27;rideTransitionSeconds&#x27;).value;
+ const schedule=makeTransitionSchedule();if(!schedule)return;
+ const highest=$(&#x27;rideHighestGait&#x27;).value;
+ plan.push({type:&#x27;sequence&#x27;,highest,schedule:schedule.map(b=&gt;({...b}))});
+ renderPlan();refreshReady();$(&#x27;sequenceBuilder&#x27;).hidden=true;
+});
+
 function refreshReady(){
- $(&#x27;status&#x27;).textContent=&#x27;Ready when you are&#x27;;$(&#x27;gait&#x27;).textContent=&#x27;Ready to ride?&#x27;;$(&#x27;clock&#x27;).textContent=&#x27;00:00&#x27;;
+ $(&#x27;status&#x27;).textContent=&#x27;&#x27;;$(&#x27;gait&#x27;).textContent=&#x27;Ready to ride?&#x27;;$(&#x27;clock&#x27;).textContent=&#x27;00:00&#x27;;
  $(&#x27;next&#x27;).textContent=plan.length?&#x27;Your first interval: &#x27;+planLabel(plan[0]):&#x27;Add an interval to begin&#x27;;
  $(&#x27;bar&#x27;).style.width=&#x27;0%&#x27;;$(&#x27;stepLabel&#x27;).textContent=plan.length+&#x27; interval&#x27;+(plan.length===1?&#x27;&#x27;:&#x27;s&#x27;);
 }
@@ -363,24 +436,69 @@ function chime(){
   });
  });
 }
-function speak(text){
- if(!(&#x27;speechSynthesis&#x27;in window))return;
+function playSessionEndHorn(){
+ const c=ensureAudio();if(!c)return;
+ // Three-second sustained, layered horn blast after the spoken completion cue.
+ const start=c.currentTime+.03, duration=3;
+ [[146.83,&#x27;sawtooth&#x27;,.34],[220,&#x27;sawtooth&#x27;,.25],[293.66,&#x27;square&#x27;,.10]].forEach(([freq,type,level])=&gt;{
+  const osc=c.createOscillator(),gain=c.createGain(),filter=c.createBiquadFilter();
+  osc.type=type;osc.frequency.setValueAtTime(freq,start);filter.type=&#x27;lowpass&#x27;;filter.frequency.value=1150;filter.Q.value=.7;
+  gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(level,start+.12);
+  gain.gain.setValueAtTime(level,start+duration-.22);gain.gain.linearRampToValueAtTime(0,start+duration);
+  osc.connect(filter);filter.connect(gain);gain.connect(c.destination);osc.start(start);osc.stop(start+duration+.03);
+ });
+}
+function announceSessionEnd(){
+ let fired=false;const finish=()=&gt;{if(fired)return;fired=true;playSessionEndHorn();};
+ speak(&#x27;End of session&#x27;,finish);
+}
+function speak(text,onDone){
+ if(!(&#x27;speechSynthesis&#x27;in window)){if(onDone)onDone();return;}
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=&#x27;en-GB&#x27;;u.volume=1;u.rate=.86;u.pitch=1.02;
+ if(onDone){u.onend=onDone;u.onerror=onDone;}
  const voices=speechSynthesis.getVoices();const preferred=voices.find(v=&gt;/en-GB/i.test(v.lang)&amp;&amp;/serena|kate|susan|libby|sonia|hazel|female/i.test(v.name))||voices.find(v=&gt;/en-GB/i.test(v.lang));if(preferred)u.voice=preferred;speechSynthesis.speak(u);
+}
+function announceHalt(){
+ if(!(&#x27;speechSynthesis&#x27;in window))return;
+ // Halt is a critical cue: clear stale countdown speech, then speak it as a
+ // standalone utterance so it cannot be swallowed by overlapping announcements.
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(&#x27;Halt&#x27;);u.lang=&#x27;en-GB&#x27;;u.volume=1;u.rate=.86;u.pitch=1.02;
+ const voices=speechSynthesis.getVoices();const preferred=voices.find(v=&gt;/en-GB/i.test(v.lang)&amp;&amp;/serena|kate|susan|libby|sonia|hazel|female/i.test(v.name))||voices.find(v=&gt;/en-GB/i.test(v.lang));if(preferred)u.voice=preferred;
+ speechSynthesis.speak(u);
 }
 function startRide(){
  if(running||!plan.length)return;
- // Validate and freeze the plan while a ride is underway.
- plan=plan.map(x=&gt;({gait:x.gait,min:Math.max(0,Number(x.min)||0),sec:Math.min(59,Math.max(0,Number(x.sec)||0))}));
- if(plan.some(x=&gt;duration(x)&lt;1)){alert(&#x27;Each interval needs to be at least one second.&#x27;);return}
+ plan=plan.map(x=&gt;x.type===&#x27;sequence&#x27;?x:({gait:x.gait,min:Math.max(0,Number(x.min)||0),sec:Math.min(59,Math.max(0,Number(x.sec)||0))}));
+ if(plan.some(x=&gt;x.type!==&#x27;sequence&#x27;&amp;&amp;duration(x)&lt;1)){alert(&#x27;Each interval needs to be at least one second.&#x27;);return}
+ executionPlan=plan.flatMap((x,planIndex)=&gt;{
+  if(x.type!==&#x27;sequence&#x27;)return [x];
+  const before={gait:&#x27;Transition buffer&#x27;,min:0,sec:15,transitionBuffer:true,bufferBeforeSequence:true};
+  const segments=x.schedule.map((b,i)=&gt;({gait:b.gait,min:0,sec:b.duration,transitionSegment:true,sequenceStart:i===0}));
+  const after=planIndex&lt;plan.length-1?[{gait:&#x27;Transition buffer&#x27;,min:0,sec:15,transitionBuffer:true,bufferAfterSequence:true}]:[];
+  return [before,...segments,...after];
+});
  renderPlan();running=true;index=0;phase=&#x27;active&#x27;;ensureAudio();requestWakeLock();$(&#x27;startBtn&#x27;).disabled=true;$(&#x27;endBtn&#x27;).disabled=false;
  tick.lastCount=undefined;tick.lastBeep=undefined;
  clearInterval(timerId);beginInterval();timerId=setInterval(tick,200);tick();
 }
 function beginInterval(){
- phase=&#x27;active&#x27;;remaining=duration(plan[index]);intervalStartedAt=Date.now();lastMinuteCue=0;lastThirtyCue=0;intervalEndsAt=intervalStartedAt+remaining*1000;
- $(&#x27;status&#x27;).textContent=&#x27;NOW RIDING&#x27;;$(&#x27;gait&#x27;).textContent=plan[index].gait;$(&#x27;next&#x27;).textContent=(index+1&lt;plan.length?&#x27;Next: &#x27;+planLabel(plan[index+1]):&#x27;Final interval&#x27;);
- speak(plan[index].gait);
+ tick.lastBeep=undefined;tick.lastCount=undefined;
+ phase=&#x27;active&#x27;;remaining=duration(executionPlan[index]);intervalStartedAt=Date.now();lastMinuteCue=0;lastThirtyCue=0;canterTransitionAnnounced=false;intervalEndsAt=intervalStartedAt+remaining*1000;
+ const current=executionPlan[index],next=executionPlan[index+1];
+ $(&#x27;status&#x27;).textContent=current.transitionBuffer?&#x27;GETTING READY&#x27;:(current.gait===&#x27;Halt&#x27;?&#x27;HALT&#x27;:&#x27;NOW RIDING&#x27;);
+ $(&#x27;gait&#x27;).textContent=current.transitionBuffer?(current.bufferBeforeSequence?&#x27;Transition sequence soon&#x27;:&#x27;Next interval soon&#x27;):current.gait;
+ $(&#x27;next&#x27;).textContent=(index+1&lt;executionPlan.length?&#x27;Next: &#x27;+(next.transitionBuffer?(next.bufferBeforeSequence?&#x27;Transition sequence&#x27;:&#x27;Next interval&#x27;):next.gait):&#x27;Final interval&#x27;);
+ if(current.bufferBeforeSequence){speak(&#x27;Transition sequence starts in 15 seconds. Get ready.&#x27;);return;}
+ if(current.bufferAfterSequence){speak(&#x27;Transition sequence complete. Next interval in 15 seconds.&#x27;);return;}
+ const baseCue=current.transitionSegment?(current.gait===&#x27;Halt&#x27;?&#x27;Halt&#x27;:current.gait):current.gait+&#x27; for &#x27;+speechDuration(remaining);
+ // The embedded sequence&#x27;s first gait is announced during the final five seconds
+ // of its preceding 15-second buffer. Do not repeat or overwrite that cue at start.
+ if(current.sequenceStart)return;
+ const cueText=current.gait===&#x27;Trot&#x27;&amp;&amp;next&amp;&amp;next.gait===&#x27;Canter&#x27;?baseCue+&#x27;. Canter transition coming up in &#x27;+speechDuration(remaining):baseCue;
+ // Embedded transition segments use the same queued, non-cancelling speech path
+ // as standalone mode, so gait announcements cannot cancel switch countdowns.
+ if(current.transitionSegment)transitionSpeak(cueText);else speak(cueText);
 }
 function tick(){
  if(!running)return;
@@ -393,25 +511,39 @@ function tick(){
   remaining=Math.max(0,Math.ceil((intervalEndsAt-now)/1000));$(&#x27;clock&#x27;).textContent=fmt(remaining);
   const elapsedSeconds=Math.floor((now-intervalStartedAt)/1000);
   const halfMinuteMark=Math.floor(elapsedSeconds/30);
-  if(halfMinuteMark&gt;lastThirtyCue &amp;&amp; halfMinuteMark*30&lt;duration(plan[index])){
+  let thirtySecondChimeDue=false;
+  if(halfMinuteMark&gt;lastThirtyCue &amp;&amp; halfMinuteMark*30&lt;duration(executionPlan[index])){
    lastThirtyCue=halfMinuteMark;
-   chime();
+   thirtySecondChimeDue=true;
   }
+  const nextExec=executionPlan[index+1];
+  const canterWarningDue=!!(nextExec&amp;&amp;nextExec.gait===&#x27;Canter&#x27;&amp;&amp;!canterTransitionAnnounced&amp;&amp;remaining&lt;=30&amp;&amp;duration(executionPlan[index])&gt;30);
+  if(canterWarningDue){canterTransitionAnnounced=true;}
+  if(thirtySecondChimeDue||canterWarningDue)chime();
   let elapsedMinutes=Math.floor(elapsedSeconds/60);
-  if(elapsedMinutes&gt;lastMinuteCue &amp;&amp; elapsedMinutes*60&lt;duration(plan[index])){
+  if(elapsedMinutes&gt;lastMinuteCue &amp;&amp; elapsedMinutes*60&lt;duration(executionPlan[index])){
    lastMinuteCue=elapsedMinutes;
-   const leftSeconds=Math.max(0,duration(plan[index])-elapsedSeconds);
+   const leftSeconds=Math.max(0,duration(executionPlan[index])-elapsedSeconds);
    speak(speechDuration(elapsedSeconds)+&#x27; elapsed, &#x27;+speechDuration(leftSeconds)+&#x27; remaining&#x27;);
   }
-  let total=duration(plan[index]);$(&#x27;bar&#x27;).style.width=((total-remaining)/total*100)+&#x27;%&#x27;;
-  if(remaining&lt;=10&amp;&amp;remaining&gt;0&amp;&amp;remaining!==tick.lastBeep){
+  if(canterWarningDue)speak(&#x27;Canter transition coming up in 30 seconds&#x27;);
+  let total=duration(executionPlan[index]);$(&#x27;bar&#x27;).style.width=((total-remaining)/total*100)+&#x27;%&#x27;;
+  const currentExec=executionPlan[index]; const cueWindow=(currentExec.transitionBuffer||nextExec&amp;&amp;(nextExec.transitionSegment||nextExec.bufferBeforeSequence||nextExec.bufferAfterSequence))?5:10; if(remaining&lt;=cueWindow&amp;&amp;remaining&gt;0&amp;&amp;remaining!==tick.lastBeep){
    tick.lastBeep=remaining;
-   if(remaining&gt;=6){beep(1120,0,.24);}
-   else{speak([&#x27;five&#x27;,&#x27;four&#x27;,&#x27;three&#x27;,&#x27;two&#x27;,&#x27;one&#x27;][5-remaining]);}
+   if(remaining&gt;5){beep(1120,0,.24);}
+   else{
+    let countdownWord=[&#x27;five&#x27;,&#x27;four&#x27;,&#x27;three&#x27;,&#x27;two&#x27;,&#x27;one&#x27;][5-remaining];
+    if(remaining===5&amp;&amp;nextExec&amp;&amp;nextExec.transitionSegment)countdownWord=&#x27;Switch to &#x27;+nextExec.gait+&#x27; in five&#x27;;
+    else if(remaining===5&amp;&amp;currentExec&amp;&amp;currentExec.bufferAfterSequence){const after=executionPlan[index+1];countdownWord=after?&#x27;Switch to &#x27;+after.gait+&#x27;. Five&#x27;:&#x27;Five&#x27;;}
+    // Use the standalone transition speech queue for embedded switch cues.
+    if((nextExec&amp;&amp;nextExec.transitionSegment)||(currentExec&amp;&amp;currentExec.transitionSegment)||(currentExec&amp;&amp;currentExec.bufferAfterSequence))transitionSpeak(countdownWord);
+    else speak(countdownWord);
+    if(remaining===1 &amp;&amp; !(nextExec&amp;&amp;nextExec.transitionSegment) &amp;&amp; !(currentExec&amp;&amp;currentExec.transitionSegment))chime();
+   }
   }
   if(remaining===0){
    tick.lastBeep=undefined;index++;
-   if(index&gt;=plan.length){finishRide(true);return}
+   if(index&gt;=executionPlan.length){finishRide(true);return}
    // Move straight into the next gait: its countdown has already happened
    // during the final 10 seconds of the interval that just ended.
    beginInterval();
@@ -420,7 +552,7 @@ function tick(){
 }
 function finishRide(completed=false){
  running=false;phase=&#x27;idle&#x27;;clearInterval(timerId);timerId=null;if(&#x27;speechSynthesis&#x27;in window)speechSynthesis.cancel();releaseWakeLock();$(&#x27;startBtn&#x27;).disabled=false;$(&#x27;endBtn&#x27;).disabled=true;
- if(completed){$(&#x27;status&#x27;).textContent=&#x27;RIDE COMPLETE&#x27;;$(&#x27;gait&#x27;).textContent=&#x27;Well done, Elio!&#x27;;$(&#x27;clock&#x27;).textContent=&#x27;00:00&#x27;;$(&#x27;next&#x27;).textContent=&#x27;You completed all &#x27;+plan.length+&#x27; intervals.&#x27;;beep(880);setTimeout(()=&gt;beep(1175),180)}
+ if(completed){$(&#x27;status&#x27;).textContent=&#x27;RIDE COMPLETE&#x27;;$(&#x27;gait&#x27;).textContent=&#x27;Well done, Elio!&#x27;;$(&#x27;clock&#x27;).textContent=&#x27;00:00&#x27;;$(&#x27;next&#x27;).textContent=&#x27;You completed your entire ride plan.&#x27;;announceSessionEnd()}
  else{$(&#x27;status&#x27;).textContent=&#x27;RIDE ENDED&#x27;;$(&#x27;gait&#x27;).textContent=&#x27;Good work&#x27;;$(&#x27;next&#x27;).textContent=&#x27;Ride ended. Ready when you are?&#x27;;}
  $(&#x27;bar&#x27;).style.width=completed?&#x27;100%&#x27;:&#x27;0%&#x27;;
 }
@@ -430,7 +562,7 @@ $(&#x27;startBtn&#x27;).addEventListener(&#x27;click&#x27;,startRide);$(&#x27;en
 // ---------------- Random transition practice ----------------
 let transitionsRunning=false, transitionTimer=null, transitionSchedule=[], transitionIndex=0;
 let transitionSegmentStart=0, transitionSegmentEnd=0, transitionStartedAt=0, transitionElapsed=0;
-let transitionCueAt=null, transitionWakeLock=null, transitionPhase=&#x27;idle&#x27;, prepStartedAt=0, prepLastCue=undefined, transitionPrepSeconds=45;
+let transitionCueAt=null, transitionWakeLock=null, transitionPhase=&#x27;idle&#x27;, prepStartedAt=0, prepLastCue=undefined, prepLastThirtyCue=0, prepLastMinuteCue=0, transitionPrepSeconds=45;
 const t$=id=&gt;document.getElementById(id);
 function transitionTotalSeconds(){
  const m=Math.max(0,Math.min(60,Number.parseInt(t$(&#x27;transitionMinutes&#x27;).value,10)||0));
@@ -469,6 +601,13 @@ function buildRandomGaitBlocks(total,selected){
    if(max&lt;min)continue;
    const durations=shuffle(Array.from({length:max-min+1},(_,i)=&gt;min+i));
    for(const d of durations){
+    // Canter cannot begin within the first 50 seconds of the full sequence.
+    // Every Canter must be preceded by at least 25 seconds of Trot,
+    // and every Canter must be followed by at least 15 seconds of Trot.
+    const elapsedBeforeSegment=total-left;
+    if(g===&#x27;Canter&#x27;&amp;&amp;elapsedBeforeSegment&lt;50)continue;
+    if(g===&#x27;Canter&#x27;&amp;&amp;(previous!==&#x27;Trot&#x27;||previousDuration&lt;25))continue;
+    if(previous===&#x27;Canter&#x27;&amp;&amp;(g!==&#x27;Trot&#x27;||d&lt;15))continue;
     // A possible Halt can sit at the boundary after a Walk/Trot segment,
     // provided both adjacent gait segments give at least 8 seconds of buffer.
     const createsHaltSlot=(previous===&#x27;Walk&#x27;||previous===&#x27;Trot&#x27;)&amp;&amp;(g===&#x27;Walk&#x27;||g===&#x27;Trot&#x27;)&amp;&amp;previousDuration&gt;=8&amp;&amp;d&gt;=8;
@@ -519,8 +658,33 @@ function addRandomHalts(blocks){
  });
  return out;
 }
+function updateTransitionLengthValidation(){
+ const selected=transitionGaits();
+ const required=selected.includes(&#x27;Canter&#x27;)?180:90;
+ const total=transitionTotalSeconds();
+ const error=t$(&#x27;transitionLengthError&#x27;);
+ if(!error)return total&gt;=required;
+ if(total&lt;required){
+  error.textContent=selected.includes(&#x27;Canter&#x27;)
+   ?&#x27;Please enter a transition session length of at least 3:00 when Canter is selected.&#x27;
+   :&#x27;Please enter a transition session length of at least 1:30 for Walk or Walk + Trot practice.&#x27;;
+  error.hidden=false;
+  t$(&#x27;transitionMinutes&#x27;).setAttribute(&#x27;aria-invalid&#x27;,&#x27;true&#x27;);
+  t$(&#x27;transitionSeconds&#x27;).setAttribute(&#x27;aria-invalid&#x27;,&#x27;true&#x27;);
+  return false;
+ }
+ error.hidden=true;
+ t$(&#x27;transitionMinutes&#x27;).removeAttribute(&#x27;aria-invalid&#x27;);
+ t$(&#x27;transitionSeconds&#x27;).removeAttribute(&#x27;aria-invalid&#x27;);
+ return true;
+}
 function makeTransitionSchedule(){
  const selected=transitionGaits(),total=transitionTotalSeconds();
+ const requiredMinimum=selected.includes(&#x27;Canter&#x27;)?180:90;
+ if(total&lt;requiredMinimum){
+  updateTransitionLengthValidation();
+  return null;
+ }
  if(selected.length===1){
   const walkOnly=buildWalkOnlySchedule(total);
   if(!walkOnly){alert(&#x27;Choose at least 47 seconds for Walk-only practice so three 5-second Halts and the 8–25 second Walk intervals can fit.&#x27;);return null;}
@@ -536,6 +700,9 @@ function makeTransitionSchedule(){
 }
 function renderTransitionSchedule(){
  const panel=t$(&#x27;sequencePanel&#x27;),list=t$(&#x27;sequenceList&#x27;);list.innerHTML=&#x27;&#x27;;
+ const prepRow=document.createElement(&#x27;li&#x27;);prepRow.className=&#x27;sequence-row prep-time-row&#x27;;
+ const prepLabel=document.createElement(&#x27;span&#x27;);prepLabel.textContent=&#x27;Prep time · &#x27;+fmt(transitionPrepSeconds);
+ prepRow.appendChild(prepLabel);list.appendChild(prepRow);
  transitionSchedule.forEach(b=&gt;{const row=document.createElement(&#x27;li&#x27;);row.className=&#x27;sequence-row&#x27;;const label=document.createElement(&#x27;span&#x27;);label.textContent=b.gait+&#x27; · &#x27;+b.duration+&#x27; seconds&#x27;;row.appendChild(label);list.appendChild(row);});
  panel.hidden=!transitionSchedule.length;
 }
@@ -553,13 +720,29 @@ function transitionBeginSegment(){
  const next=transitionSchedule[transitionIndex+1];
  t$(&#x27;transitionNext&#x27;).textContent=next?&#x27;Next: &#x27;+(next.gait===&#x27;Halt&#x27;?&#x27;Halt&#x27;:&#x27;Switch to &#x27;+next.gait):&#x27;Final interval&#x27;;
  // The first-entry chime plays only after the spoken gait announcement finishes.
- if(transitionIndex===0)transitionSpeak(b.gait===&#x27;Halt&#x27;?&#x27;Halt&#x27;:b.gait,()=&gt;chime());
+ if(transitionIndex===0){
+  transitionSpeak(b.gait===&#x27;Trot&#x27;&amp;&amp;next&amp;&amp;next.gait===&#x27;Canter&#x27;?b.gait+&#x27;. Canter transition coming up in &#x27;+speechDuration(b.duration):b.gait);
+ }else if(b.gait===&#x27;Trot&#x27;&amp;&amp;next&amp;&amp;next.gait===&#x27;Canter&#x27;){
+  transitionSpeak(&#x27;Trot. Canter transition coming up in &#x27;+speechDuration(b.duration));
+ }
 }
 function transitionTick(){
  if(!transitionsRunning)return;
  const now=Date.now(),total=transitionTotalSeconds();
  if(transitionPhase===&#x27;prep&#x27;){
   const elapsed=Math.floor((now-prepStartedAt)/1000),left=Math.max(0,transitionPrepSeconds-elapsed);
+  // Match the Rehab ride interval cues during a user-selected preparation period:
+  // a chime every 30 seconds, plus a spoken elapsed/remaining update each minute.
+  const prepHalfMinuteMark=Math.floor(elapsed/30);
+  if(prepHalfMinuteMark&gt;prepLastThirtyCue &amp;&amp; prepHalfMinuteMark*30&lt;transitionPrepSeconds){
+   prepLastThirtyCue=prepHalfMinuteMark;
+   chime();
+  }
+  const prepElapsedMinutes=Math.floor(elapsed/60);
+  if(prepElapsedMinutes&gt;prepLastMinuteCue &amp;&amp; prepElapsedMinutes*60&lt;transitionPrepSeconds){
+   prepLastMinuteCue=prepElapsedMinutes;
+   transitionSpeak(speechDuration(elapsed)+&#x27; elapsed, &#x27;+speechDuration(Math.max(0,transitionPrepSeconds-elapsed))+&#x27; remaining&#x27;);
+  }
   t$(&#x27;transitionClock&#x27;).textContent=fmt(left);t$(&#x27;transitionBar&#x27;).style.width=((transitionPrepSeconds-left)/transitionPrepSeconds*100)+&#x27;%&#x27;;
   t$(&#x27;transitionStatus&#x27;).textContent=left&gt;10?&#x27;GET READY&#x27;:&#x27;COUNTDOWN&#x27;;
   t$(&#x27;transitionGait&#x27;).textContent=&#x27;Starting: &#x27;+transitionSchedule[0].gait;
@@ -581,19 +764,28 @@ function transitionTick(){
  if(next&amp;&amp;remaining&lt;=5&amp;&amp;remaining&gt;0&amp;&amp;transitionCueAt!==remaining){
   transitionCueAt=remaining;
   const number=[&#x27;five&#x27;,&#x27;four&#x27;,&#x27;three&#x27;,&#x27;two&#x27;,&#x27;one&#x27;][5-remaining];
-  transitionSpeak(remaining===5?(next.gait===&#x27;Halt&#x27;?&#x27;Halt. Five&#x27;:&#x27;Switch to &#x27;+next.gait+&#x27;. Five&#x27;):number,remaining===1?()=&gt;chime():undefined);
+  transitionSpeak(remaining===5?&#x27;Switch to &#x27;+next.gait+&#x27;. Five&#x27;:number);
  }
  if(remaining===0){transitionIndex++;if(transitionIndex&gt;=transitionSchedule.length){finishTransitions(true);return;}transitionBeginSegment();}
 }
 function startTransitions(){
  if(transitionsRunning)return;
+ const requestedLength=transitionTotalSeconds();
+ const canterSelected=transitionGaits().includes(&#x27;Canter&#x27;);
+ const requiredMinimum=canterSelected?180:90;
+ if(requestedLength&lt;requiredMinimum){
+  updateTransitionLengthValidation();
+  t$(&#x27;transitionLengthError&#x27;).scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;nearest&#x27;});
+  return;
+ }
+ updateTransitionLengthValidation();
  const schedule=makeTransitionSchedule();if(!schedule)return;
- transitionSchedule=schedule;transitionIndex=0;transitionsRunning=true;transitionPhase=&#x27;prep&#x27;;transitionElapsed=0;prepStartedAt=Date.now();prepLastCue=undefined;transitionPrepSeconds=transitionGaits().length===1?30:45;
+ const requestedPrepSeconds=Math.min(1800,(Math.max(0,Math.min(30,Number.parseInt(t$(&#x27;transitionPrepMinutes&#x27;).value,10)||0))*60)+(Math.max(0,Math.min(59,Number.parseInt(t$(&#x27;transitionPrepExtraSeconds&#x27;).value,10)||0))));transitionSchedule=schedule;transitionIndex=0;transitionsRunning=true;transitionPhase=&#x27;prep&#x27;;transitionElapsed=0;prepStartedAt=Date.now();prepLastCue=undefined;prepLastThirtyCue=0;prepLastMinuteCue=0;transitionPrepSeconds=requestedPrepSeconds===0?10:requestedPrepSeconds;
  ensureAudio();requestWakeLock();t$(&#x27;transitionStartBtn&#x27;).disabled=true;t$(&#x27;transitionEndBtn&#x27;).disabled=false;
  t$(&#x27;transitionStepLabel&#x27;).textContent=fmt(transitionTotalSeconds())+&#x27; exercise&#x27;;renderTransitionSchedule();
  t$(&#x27;transitionStatus&#x27;).textContent=&#x27;GET READY&#x27;;t$(&#x27;transitionGait&#x27;).textContent=&#x27;Starting: &#x27;+transitionSchedule[0].gait;
  t$(&#x27;transitionClock&#x27;).textContent=fmt(transitionPrepSeconds);t$(&#x27;transitionNext&#x27;).textContent=transitionPrepSeconds+&#x27;-second preparation buffer · Your sequence is listed below&#x27;;t$(&#x27;transitionBar&#x27;).style.width=&#x27;0%&#x27;;
- transitionSpeak(transitionPrepSeconds===30?&#x27;Your walk-only sequence is ready. You have thirty seconds to prepare.&#x27;:&#x27;Your transition sequence is ready. You have forty-five seconds to prepare.&#x27;);
+ transitionSpeak(&#x27;Your transition sequence is ready. You have &#x27;+(transitionPrepSeconds&gt;=60?Math.floor(transitionPrepSeconds/60)+&#x27; minute&#x27;+(Math.floor(transitionPrepSeconds/60)===1?&#x27;&#x27;:&#x27;s&#x27;)+(transitionPrepSeconds%60?&#x27; and &#x27;+(transitionPrepSeconds%60)+&#x27; seconds&#x27;:&#x27;&#x27;):transitionPrepSeconds+&#x27; seconds&#x27;)+&#x27; to prepare.&#x27;);
  clearInterval(transitionTimer);transitionTimer=setInterval(transitionTick,100);transitionTick();
 }
 function finishTransitions(completed=false){
@@ -604,11 +796,13 @@ function finishTransitions(completed=false){
  t$(&#x27;transitionClock&#x27;).textContent=fmt(Math.max(0,transitionTotalSeconds()-transitionElapsed));
  t$(&#x27;transitionNext&#x27;).textContent=completed?&#x27;You completed your random transition practice.&#x27;:&#x27;Ready when you are?&#x27;;
  t$(&#x27;transitionBar&#x27;).style.width=completed?&#x27;100%&#x27;:(transitionElapsed/Math.max(1,transitionTotalSeconds())*100)+&#x27;%&#x27;;
- if(completed){beep(880);setTimeout(()=&gt;beep(1175),180);}
+ if(completed){announceSessionEnd();}
 }
+document.querySelectorAll(&#x27;#transitionsPage input[type=checkbox]&#x27;).forEach(el=&gt;el.addEventListener(&#x27;change&#x27;,updateTransitionLengthValidation));
 t$(&#x27;transitionStartBtn&#x27;).addEventListener(&#x27;click&#x27;,startTransitions);
 t$(&#x27;transitionEndBtn&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{if(transitionsRunning)finishTransitions(false);});
-[&#x27;transitionMinutes&#x27;,&#x27;transitionSeconds&#x27;].forEach(id=&gt;t$(id).addEventListener(&#x27;change&#x27;,()=&gt;{if(!transitionsRunning){t$(&#x27;transitionClock&#x27;).textContent=fmt(transitionTotalSeconds());t$(&#x27;transitionStepLabel&#x27;).textContent=fmt(transitionTotalSeconds())+&#x27; total&#x27;;}}));
+[&#x27;transitionMinutes&#x27;,&#x27;transitionSeconds&#x27;].forEach(id=&gt;[&#x27;input&#x27;,&#x27;change&#x27;].forEach(evt=&gt;t$(id).addEventListener(evt,()=&gt;{if(!transitionsRunning){t$(&#x27;transitionClock&#x27;).textContent=fmt(transitionTotalSeconds());t$(&#x27;transitionStepLabel&#x27;).textContent=fmt(transitionTotalSeconds())+&#x27; total&#x27;;updateTransitionLengthValidation();}})));
+[&#x27;transitionPrepMinutes&#x27;,&#x27;transitionPrepExtraSeconds&#x27;].forEach(id=&gt;t$(id).addEventListener(&#x27;change&#x27;,()=&gt;{if(!transitionsRunning){const m=Math.max(0,Number.parseInt(t$(&#x27;transitionPrepMinutes&#x27;).value,10)||0),s=Math.max(0,Number.parseInt(t$(&#x27;transitionPrepExtraSeconds&#x27;).value,10)||0);t$(&#x27;transitionNext&#x27;).textContent=fmt(m*60+s)+&#x27; preparation time · Your random sequence will appear when you start.&#x27;;}}));
 function showElioSubpage(which){
  const rehab=which===&#x27;rehab&#x27;;t$(&#x27;rehabPage&#x27;).hidden=!rehab;t$(&#x27;transitionsPage&#x27;).hidden=rehab;
  t$(&#x27;rehabTab&#x27;).classList.toggle(&#x27;active&#x27;,rehab);t$(&#x27;transitionsTab&#x27;).classList.toggle(&#x27;active&#x27;,!rehab);
@@ -627,7 +821,7 @@ window.addEventListener(&#x27;focus&#x27;,()=&gt;{if(running)requestWakeLock()})
 renderPlan();refreshReady();
 &lt;/script&gt;
 &lt;/body&gt;
-&lt;/html&gt;"></iframe></div>
+&lt;/html&gt;" loading="eager"></iframe></div>
 </main>
 <script>
 (() => {
